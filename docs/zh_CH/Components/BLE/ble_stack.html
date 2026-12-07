@@ -1,0 +1,931 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>BLE &mdash; BL IoT SDK release_bl_iot_sdk_1.6.40-2261-g15828f1f9 文档</title>
+  
+
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="../../_static/style.css" type="text/css" />
+  
+    <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
+  
+
+  
+        <link rel="author" title="关于这些文档"
+              href="../../about.html"/>
+        <link rel="index" title="索引"
+              href="../../genindex.html"/>
+        <link rel="search" title="搜索" href="../../search.html"/>
+    <link rel="top" title="BL IoT SDK release_bl_iot_sdk_1.6.40-2261-g15828f1f9 文档" href="../../index.html"/>
+        <link rel="up" title="&lt;no title&gt;" href="index.html"/>
+        <link rel="next" title="QA" href="../../QA/index.html"/>
+        <link rel="prev" title="&lt;no title&gt;" href="index.html"/> 
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../../index.html" class="icon icon-home"> BL IoT SDK
+          
+
+          
+            
+            <img src="../../_static/Bouffalolab-logo.png" class="logo" />
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                release_bl_iot_sdk_1.6.40-2261-g15828f1f9
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+                <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../get-started/index_702.html">702快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get-started/index_702L.html">702L快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Examples/index.html">Example</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Components</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../Middleware/yloop.html">yloop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Middleware/vfs.html">vfs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Middleware/devicetree_702.html">dts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Middleware/blog.html">blog</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">ble_stack</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#api">API参考</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">数据结构参考</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../QA/index.html">QA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hw-reference/index.html">H/W 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources.html">相关资源</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">BL IoT SDK</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">Components</a> &raquo;</li>
+        
+          <li><a href="index.html">&lt;no title&gt;</a> &raquo;</li>
+        
+      <li>BLE</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="../../_sources/Components/BLE/ble_stack.rst.txt" rel="nofollow"> 查看页面源码</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="ble">
+<span id="ble-index"></span><h1>BLE<a class="headerlink" href="#ble" title="永久链接至标题"></a></h1>
+<div class="section" id="id1">
+<h2>概述<a class="headerlink" href="#id1" title="永久链接至标题"></a></h2>
+<ul>
+<li><p>BLE支持的特性：</p>
+<blockquote>
+<div><ul>
+<li><p>蓝牙HOST特性</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>GAP支持的角色：Peripheral与Central，Observer与Broadcaster</p></li>
+</ul>
+<ul class="simple">
+<li><p>GATT支持的角色：Server与Client</p></li>
+<li><p>支持配对包括蓝牙4.2中的安全连接特性</p></li>
+<li><p>支持永久存储蓝牙特定的设置和数据</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>蓝牙mesh特性</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>支持Relay, Friend Node, Low-Power Node (LPN) and GATT Proxy角色</p></li>
+</ul>
+<ul class="simple">
+<li><p>支持两种Provisioning bearers(PB-ADV &amp; PB-GATT)</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>BLE协议栈的架构：</p>
+<blockquote>
+<div><blockquote>
+<div><div class="figure align-default">
+<img alt="../../_images/image1.png" src="../../_images/image1.png" />
+</div>
+</div></blockquote>
+<ul>
+<li><p>总共有3个主要层，共同构成了一个完整的蓝牙低能耗协议栈</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Host：这一层位于应用程序之下,由多个(非实时)网络和传输协议组成，使应用程序能够以标准和互操作的方式与对端设备通信。</p></li>
+</ul>
+<ul class="simple">
+<li><p>Controller：控制器实现了链路层(LE LL)，这是一种低层次的实时协议，它与无线电硬件一起提供了空中通信的标准互操作。LL处理包的接收和传输，保证数据的传递，并处理所有LL控制程序。</p></li>
+</ul>
+<ul class="simple">
+<li><p>Radio Hardware：实现所需的模拟和数字基带功能块，允许链路层固件在频谱的2.4GHz波段发送和接收。</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>主控Host：</p>
+<blockquote>
+<div><blockquote>
+<div><div class="figure align-default">
+<img alt="../../_images/image2.png" src="../../_images/image2.png" />
+</div>
+</div></blockquote>
+<ul>
+<li><p>蓝牙Host层实现了所有高级协议和配置文件，最重要的是它为应用程序提供了高级API</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>HCI:Host与controller接口</p></li>
+<li><p>L2CAP:逻辑链路控制和适应协议</p></li>
+<li><p>GATT:通用属性配置层（Generic Attribute Profile）</p></li>
+<li><p>GAP:通用访问配置层（Generic Access Profile）</p></li>
+<li><p>SMP:安全管理器配置层（Security Manager Protocol）</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>应用Application</p>
+<blockquote>
+<div><ul>
+<li><p>应用层是用户开发实际蓝牙应用的地方，包含必要的协议栈参数设置，以及各种功能函数的调用。我们分别从蓝牙从机和蓝牙主机两种设备来分析。</p>
+<blockquote>
+<div><ul>
+<li><p>蓝牙从机</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>相关硬件和基础服务初始化</p></li>
+<li><p>设置广播参数：广播数据，广播间隔，扫描回应等参数或者数据</p></li>
+<li><p>设置Profile：添加从机服务、特征值，还有设置回调函数用于接收主机数据等</p></li>
+<li><p>启动广播</p></li>
+<li><p>等待相关事件，及事件处理，例如收到主机发来的数据，被链接等等</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>蓝牙主机</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>相关硬件和基础服务初始化</p></li>
+<li><p>设置扫描参数并开启扫描</p></li>
+<li><p>当扫描到目标设备后，对该设备发起蓝牙连接</p></li>
+<li><p>等待相关事件，及事件处理，例如蓝牙连接成功事件，从机的Notify事件等等。</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div>
+<div class="section" id="api">
+<h2>API参考<a class="headerlink" href="#api" title="永久链接至标题"></a></h2>
+<ul class="simple">
+<li><p>API介绍</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">ble_controller_init(uint8_t</span> <span class="pre">task_priority)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      controller层初始化
+* @param[in]    task_priority：  任务优先级
+* @return       空
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">hci_driver_init(void)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      HCI接口驱动初始化
+* @param[in]    空
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_enable(bt_ready_cb_t</span> <span class="pre">cb)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      Ble使能
+* @param[in]    cb：如果成功调用回调函数
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_le_adv_start(const</span> <span class="pre">struct</span> <span class="pre">bt_le_adv_param</span> <span class="pre">*param,const</span> <span class="pre">struct</span> <span class="pre">bt_data</span> <span class="pre">*ad,</span> <span class="pre">size_t</span> <span class="pre">ad_len,const</span> <span class="pre">struct</span> <span class="pre">bt_data</span> <span class="pre">*sd,</span> <span class="pre">size_t</span> <span class="pre">sd_len)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      开启BLE广播
+*
+* @param[in]    param:  指向广播配置参数指针
+* @param[in]    ad:     指向广播包中数据指针
+* @param[in]    ad_len: 广播包中数据的长度
+* @param[in]    sd:     指向扫描响应包数据指针
+* @param[in]    sd_len: 扫描响应包数据的长度
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_le_adv_update_data(const</span> <span class="pre">struct</span> <span class="pre">bt_data</span> <span class="pre">*ad,</span> <span class="pre">size_t</span> <span class="pre">ad_len,const</span> <span class="pre">struct</span> <span class="pre">bt_data</span> <span class="pre">*sd,</span> <span class="pre">size_t</span> <span class="pre">sd_len)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      更新BLE广播数据
+* @param[in]    ad:     指向广播包中数据指针
+* @param[in]    ad_len: 广播包中数据的长度
+* @param[in]    sd:     指向扫描响应包数据指针
+* @param[in]    sd_len: 扫描响应包数据的长度
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_le_adv_stop(void)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      停止BLE广播
+* @param[in]    空
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_le_scan_start(const</span> <span class="pre">struct</span> <span class="pre">bt_le_scan_param</span> <span class="pre">*param,</span> <span class="pre">bt_le_scan_cb_t</span> <span class="pre">cb)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      开启BLE扫描
+* @param[in]    param:  指向扫描参数的指针
+* @param[in]    cb:     扫描回调函数
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_le_scan_stop(void)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      停止BLE扫描
+* @param[in]    空
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_le_whitelist_add(const</span> <span class="pre">bt_addr_le_t</span> <span class="pre">*addr)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      通过地址添加设备到白名单列表中
+* @param[in]    addr:指向需要添加设备地址的指针
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_le_whitelist_rem(const</span> <span class="pre">bt_addr_le_t</span> <span class="pre">*addr)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      从白名单列表中移除设备
+* @param[in]    addr:指向需要移除设备地址的指针
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_le_whitelist_clear(void)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      清除白名单列表
+* @param[in]    空
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_le_set_chan_map(u8_t</span> <span class="pre">chan_map[5])</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      设置(LE)通道映射
+* @param[in]    chan_map：通道数组
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_unpair(u8_t</span> <span class="pre">id,</span> <span class="pre">const</span> <span class="pre">bt_addr_le_t</span> <span class="pre">*addr)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      清除配对信息
+* @param[in]    id：    本地标识(大多只是默认的BT ID)
+* @param[in]    addr：  远端设备地址，NULL或者BT_ADDR_LE_ANY清除所有远端设备
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_conn_get_info(const</span> <span class="pre">struct</span> <span class="pre">bt_conn</span> <span class="pre">*conn,</span> <span class="pre">struct</span> <span class="pre">bt_conn_info</span> <span class="pre">*info)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      获取当前连接设备的信息
+* @param[in]    conn：  指向当前连接的指针
+* @param[in]    info：  指向当前连接设备信息的指针
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_conn_get_remote_dev_info(struct</span> <span class="pre">bt_conn_info</span> <span class="pre">*info)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      获取已连接设备的信息
+* @param[in]    info：  指向当前连接设备信息的指针
+* @return       已连接设备的个数
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_conn_le_param_update(struct</span> <span class="pre">bt_conn</span> <span class="pre">*conn,const</span> <span class="pre">struct</span> <span class="pre">bt_le_conn_param</span> <span class="pre">*param)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      更新连接参数
+* @param[in]    conn：  指向当前连接的指针
+* @param[in]    param： 指向连接参数的指针
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_conn_disconnect(struct</span> <span class="pre">bt_conn</span> <span class="pre">*conn,</span> <span class="pre">u8_t</span> <span class="pre">reason)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      断开当前连接或者取消正在进行的连接
+* @param[in]    conn：  指向当前连接的指针
+* @param[in]    reason：断开当前连接的原因
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bt_conn</span> <span class="pre">*bt_conn_create_le(const</span> <span class="pre">bt_addr_le_t</span> <span class="pre">*peer,const</span> <span class="pre">struct</span> <span class="pre">bt_le_conn_param</span> <span class="pre">*param)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      创建连接
+* @param[in]    peer：  需要连接设备地址的指针
+* @param[in]    param： 指向连接参数指针
+* @return       成功：有效的连接对象，否则失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_conn_create_auto_le(const</span> <span class="pre">struct</span> <span class="pre">bt_le_conn_param</span> <span class="pre">*param)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      自动创建连接白名单列表中的设备
+* @param[in]    param： 指向连接参数指针
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_conn_create_auto_stop(void)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      停止自动创建ble连接
+* @param[in]    空
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_le_set_auto_conn(const</span> <span class="pre">bt_addr_le_t</span> <span class="pre">*addr,const</span> <span class="pre">struct</span> <span class="pre">bt_le_conn_param</span> <span class="pre">*param)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      使能或者禁止自动ble自动重连功能。如果传入的参数param不为空，每当与远端设备连接断开后，如果收到了该远端设备的ble可连接广播包，将重连该设备。
+* @param[in]    addr：  远端设备地址指针
+* @param[in]    param： 如果param不为空，则使能ble自动重连功能，如果param为空，禁用ble自动重连功能。
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bt_conn</span> <span class="pre">*bt_conn_create_slave_le(const</span> <span class="pre">bt_addr_le_t</span> <span class="pre">*peer,const</span> <span class="pre">struct</span> <span class="pre">bt_le_adv_param</span> <span class="pre">*param)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      发起定向的广播包给远端设备
+* @param[in]    peer：  远端设备地址指针
+* @param[in]    param： 指向广播参数的指针
+* @return       成功：有效的连接对象，否则失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_conn_set_security(struct</span> <span class="pre">bt_conn</span> <span class="pre">*conn,</span> <span class="pre">bt_security_t</span> <span class="pre">sec)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      设置连接安全等级
+* @param[in]    conn：  指向连接对象的指针
+* @param[in]    sec：   安全等级
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">bt_security_t</span> <span class="pre">bt_conn_get_security(struct</span> <span class="pre">bt_conn</span> <span class="pre">*conn)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      获取当前连接的安全等级
+* @param[in]    conn：  指向连接对象的指针
+* @return       安全级别
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">u8_t</span> <span class="pre">bt_conn_enc_key_size(struct</span> <span class="pre">bt_conn</span> <span class="pre">*conn)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      获取当前连接的加密key的大小
+* @param[in]    conn：  指向连接对象的指针
+* @return       加密key的大小
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">bt_conn_cb_register(struct</span> <span class="pre">bt_conn_cb</span> <span class="pre">*cb)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      注册连接回调函数
+* @param[in]    cb：  连接回调函数
+* @return       空
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">bt_set_bondable(bool</span> <span class="pre">enable)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      设置/清除SMP配对请求/响应数据认证需求中的绑定标志
+* @param[in]    enable：  1，使能，0：不使能
+* @return       空
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_conn_auth_cb_register(const</span> <span class="pre">struct</span> <span class="pre">bt_conn_auth_cb</span> <span class="pre">*cb)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      注册authenticated配对过程中的callback函数。传入NULL注销之前注册的callback函数。
+* @param[in]    cb： 回调函数指针
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_conn_auth_passkey_entry(struct</span> <span class="pre">bt_conn</span> <span class="pre">*conn,</span> <span class="pre">unsigned</span> <span class="pre">int</span> <span class="pre">passkey)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      用密钥回复对方
+* @param[in]    conn：    连接对象指针
+* @param[in]    passkey： 输入的密钥
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_conn_auth_cancel(struct</span> <span class="pre">bt_conn</span> <span class="pre">*conn)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      取消认证过程
+* @param[in]    conn：    连接对象指针
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_conn_auth_passkey_confirm(struct</span> <span class="pre">bt_conn</span> <span class="pre">*conn)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      如果密码匹配，回复对方
+* @param[in]    conn：    连接对象的指针
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_conn_auth_pincode_entry(struct</span> <span class="pre">bt_conn</span> <span class="pre">*conn,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*pin)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      用PIN码进行回复对方
+* @param[in]    conn：  连接对象的指针
+* @param[in]    pin：   PIN码的指针
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_le_read_rssi(u16_t</span> <span class="pre">handle,int8_t</span> <span class="pre">*rssi)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      读取对方RSSI值
+* @param[in]    handle：连接的句柄值
+* @param[in]    rssi：  rssi的指针
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_get_local_public_address(bt_addr_le_t</span> <span class="pre">*adv_addr)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      读取本机的public地址
+* @param[in]    adv_addr：  指向地址的指针
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_get_local_ramdon_address(bt_addr_le_t</span> <span class="pre">*adv_addr)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      读取本机的ramdon地址
+* @param[in]    adv_addr：  指向地址的指针
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">bt_set_tx_pwr(int8_t</span> <span class="pre">power)</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/**
+* function      设置本机发射功率
+* @param[in]    power：  功率值
+* @return       0:成功，!=0:失败
+*/
+</pre></div>
+</div>
+</div>
+<div class="section" id="id2">
+<h2>数据结构参考<a class="headerlink" href="#id2" title="永久链接至标题"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">bt_le_adv_param</span></code>数据结构：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/** LE Advertising Parameters. */</span><span class="w"></span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">bt_le_adv_param</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="cm">/** Local identity */</span><span class="w"></span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w">  </span><span class="n">id</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Bit-field of advertising options */</span><span class="w"></span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w">  </span><span class="n">options</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Minimum Advertising Interval (N * 0.625) */</span><span class="w"></span>
+<span class="w">    </span><span class="n">u16_t</span><span class="w"> </span><span class="n">interval_min</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Maximum Advertising Interval (N * 0.625) */</span><span class="w"></span>
+<span class="w">    </span><span class="n">u16_t</span><span class="w"> </span><span class="n">interval_max</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="cp">#if defined(CONFIG_BT_STACK_PTS)</span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w">  </span><span class="n">addr_type</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="cp">#endif</span>
+<span class="p">};</span><span class="w"></span>
+</pre></div>
+</div>
+<p>此数据结构用来配置广播参数，包括本地识别id、广播选项位域、广播间隔等，其中广播选项位域有如下枚举类型参数可选:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="cm">/** Convenience value when no options are specified. */</span><span class="w"></span>
+<span class="w">    </span><span class="n">BT_LE_ADV_OPT_NONE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Advertise as connectable. Type of advertising is determined by</span>
+<span class="cm">        * providing SCAN_RSP data and/or enabling local privacy support.</span>
+<span class="cm">        */</span><span class="w"></span>
+<span class="w">    </span><span class="n">BT_LE_ADV_OPT_CONNECTABLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BIT</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Don&#39;t try to resume connectable advertising after a connection.</span>
+<span class="cm">        *  This option is only meaningful when used together with</span>
+<span class="cm">        *  BT_LE_ADV_OPT_CONNECTABLE. If set the advertising will be stopped</span>
+<span class="cm">        *  when bt_le_adv_stop() is called or when an incoming (slave)</span>
+<span class="cm">        *  connection happens. If this option is not set the stack will</span>
+<span class="cm">        *  take care of keeping advertising enabled even as connections</span>
+<span class="cm">        *  occur.</span>
+<span class="cm">        */</span><span class="w"></span>
+<span class="w">    </span><span class="n">BT_LE_ADV_OPT_ONE_TIME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BIT</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Advertise using the identity address as the own address.</span>
+<span class="cm">        *  @warning This will compromise the privacy of the device, so care</span>
+<span class="cm">        *           must be taken when using this option.</span>
+<span class="cm">        */</span><span class="w"></span>
+<span class="w">    </span><span class="n">BT_LE_ADV_OPT_USE_IDENTITY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BIT</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Advertise using GAP device name */</span><span class="w"></span>
+<span class="w">    </span><span class="n">BT_LE_ADV_OPT_USE_NAME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BIT</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Use low duty directed advertising mode, otherwise high duty mode</span>
+<span class="cm">        *  will be used. This option is only effective when used with</span>
+<span class="cm">        *  bt_conn_create_slave_le().</span>
+<span class="cm">        */</span><span class="w"></span>
+<span class="w">    </span><span class="n">BT_LE_ADV_OPT_DIR_MODE_LOW_DUTY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BIT</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Enable use of Resolvable Private Address (RPA) as the target address</span>
+<span class="cm">        *  in directed advertisements when CONFIG_BT_PRIVACY is not enabled.</span>
+<span class="cm">        *  This is required if the remote device is privacy-enabled and</span>
+<span class="cm">        *  supports address resolution of the target address in directed</span>
+<span class="cm">        *  advertisement.</span>
+<span class="cm">        *  It is the responsibility of the application to check that the remote</span>
+<span class="cm">        *  device supports address resolution of directed advertisements by</span>
+<span class="cm">        *  reading its Central Address Resolution characteristic.</span>
+<span class="cm">        */</span><span class="w"></span>
+<span class="w">    </span><span class="n">BT_LE_ADV_OPT_DIR_ADDR_RPA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BIT</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Use whitelist to filter devices that can request scan response</span>
+<span class="cm">        *  data.</span>
+<span class="cm">        */</span><span class="w"></span>
+<span class="w">    </span><span class="n">BT_LE_ADV_OPT_FILTER_SCAN_REQ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BIT</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Use whitelist to filter devices that can connect. */</span><span class="w"></span>
+<span class="w">    </span><span class="n">BT_LE_ADV_OPT_FILTER_CONN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BIT</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span><span class="w"></span>
+<span class="p">};</span><span class="w"></span>
+</pre></div>
+</div>
+<p>如果需要发送一个广播包，配置可以如下：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">param</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"></span>
+<span class="n">param</span><span class="p">.</span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">BT_LE_ADV_OPT_CONNECTABLE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BT_LE_ADV_OPT_USE_NAME</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BT_LE_ADV_OPT_ONE_TIME</span><span class="p">);</span><span class="w"></span>
+<span class="n">param</span><span class="p">.</span><span class="n">interval_min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00a0</span><span class="p">;</span><span class="w"></span>
+<span class="n">param</span><span class="p">.</span><span class="n">interval_max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00f0</span><span class="p">;</span><span class="w"></span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">bt_data</span></code>数据结构：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">bt_data</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w"> </span><span class="n">type</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w"> </span><span class="n">data_len</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">u8_t</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">;</span><span class="w"></span>
+<span class="p">};</span><span class="w"></span>
+</pre></div>
+</div>
+<p>此数据结构用来填充广播包中的数据，具体的数据包类型可以参考如下：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Service</span><span class="w"> </span><span class="n">UUID</span><span class="w"></span>
+<span class="n">Local</span><span class="w"> </span><span class="n">Name</span><span class="w"></span>
+<span class="n">Flags</span><span class="w"></span>
+<span class="n">Manufacturer</span><span class="w"> </span><span class="n">Specific</span><span class="w"> </span><span class="n">Data</span><span class="w"></span>
+<span class="n">TX</span><span class="w"> </span><span class="n">Power</span><span class="w"> </span><span class="n">Level</span><span class="w"></span>
+<span class="n">Secure</span><span class="w"> </span><span class="n">Simple</span><span class="w"> </span><span class="n">Pairing</span><span class="w"> </span><span class="n">OOB</span><span class="w"></span>
+<span class="n">Security</span><span class="w"> </span><span class="n">Manager</span><span class="w"> </span><span class="n">OOB</span><span class="w"></span>
+<span class="n">Security</span><span class="w"> </span><span class="n">Manager</span><span class="w"> </span><span class="n">TK</span><span class="w"> </span><span class="n">Value</span><span class="w"></span>
+<span class="n">Slave</span><span class="w"> </span><span class="n">Connection</span><span class="w"> </span><span class="n">Interval</span><span class="w"> </span><span class="n">Range</span><span class="w"></span>
+<span class="n">Service</span><span class="w"> </span><span class="n">Solicitation</span><span class="w"></span>
+<span class="n">Service</span><span class="w"> </span><span class="n">Data</span><span class="w"></span>
+<span class="n">Appearance</span><span class="w"></span>
+<span class="n">Public</span><span class="w"> </span><span class="n">Target</span><span class="w"> </span><span class="n">Address</span><span class="w"></span>
+<span class="n">Random</span><span class="w"> </span><span class="n">Target</span><span class="w"> </span><span class="n">Address</span><span class="w"></span>
+<span class="n">Advertising</span><span class="w"> </span><span class="n">Interval</span><span class="w"></span>
+<span class="n">LE</span><span class="w"> </span><span class="n">Bluetooth</span><span class="w"> </span><span class="n">Device</span><span class="w"> </span><span class="n">Address</span><span class="w"></span>
+<span class="n">LE</span><span class="w"> </span><span class="n">Role</span><span class="w"></span>
+<span class="n">Uniform</span><span class="w"> </span><span class="n">Resource</span><span class="w"> </span><span class="n">Identifier</span><span class="w"></span>
+<span class="n">LE</span><span class="w"> </span><span class="n">Supported</span><span class="w"> </span><span class="n">Features</span><span class="w"></span>
+<span class="n">Channel</span><span class="w"> </span><span class="n">Map</span><span class="w"> </span><span class="n">Update</span><span class="w"> </span><span class="n">Indication</span><span class="w"></span>
+</pre></div>
+</div>
+<p>用该数据结构配置一个广播包数据，如下所示：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">bt_data</span><span class="w"> </span><span class="n">ad_discov</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">BT_DATA_BYTES</span><span class="p">(</span><span class="n">BT_DATA_FLAGS</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">BT_LE_AD_GENERAL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BT_LE_AD_NO_BREDR</span><span class="p">)),</span><span class="w"></span>
+<span class="w">    </span><span class="n">BT_DATA</span><span class="p">(</span><span class="n">BT_DATA_NAME_COMPLETE</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;BL602-BLE-DEV&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="p">),</span><span class="w"></span>
+<span class="p">};</span><span class="w"></span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">bt_le_scan_param</span></code>数据结构：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/** LE scan parameters */</span><span class="w"></span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">bt_le_scan_param</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="cm">/** Scan type (BT_LE_SCAN_TYPE_ACTIVE or BT_LE_SCAN_TYPE_PASSIVE) */</span><span class="w"></span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w">  </span><span class="n">type</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Bit-field of scanning filter options. */</span><span class="w"></span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w">  </span><span class="n">filter_dup</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Scan interval (N * 0.625 ms) */</span><span class="w"></span>
+<span class="w">    </span><span class="n">u16_t</span><span class="w"> </span><span class="n">interval</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/** Scan window (N * 0.625 ms) */</span><span class="w"></span>
+<span class="w">    </span><span class="n">u16_t</span><span class="w"> </span><span class="n">window</span><span class="p">;</span><span class="w"></span>
+<span class="p">};</span><span class="w"></span>
+</pre></div>
+</div>
+<p>此数据结构用来填充扫描参数，
+type：为扫描类型有2种类型BT_LE_SCAN_TYPE_ACTIVE（0x01）、BT_LE_SCAN_TYPE_PASSIVE(0x00)。
+filter_dup：0x00,除定向广告外，接受所有广播和扫描响应，0x01,只接收白名单列表中设备的广播和扫描响应。
+interval：扫描间隙。
+window：扫描窗口。</p>
+<p>如果开启扫描请求，可以配置如下：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">scan_param</span><span class="p">.</span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BT_LE_SCAN_TYPE_PASSIVE</span><span class="w"></span>
+<span class="n">scan_param</span><span class="p">.</span><span class="n">filter_dup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="w"></span>
+<span class="n">interval</span><span class="o">=</span><span class="n">BT_GAP_SCAN_SLOW_INTERVAL_1</span><span class="w"></span>
+<span class="n">window</span><span class="o">=</span><span class="n">BT_GAP_SCAN_SLOW_WINDOW_1</span><span class="w"></span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">bt_le_conn_param</span></code>数据结构：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/** Connection parameters for LE connections */</span><span class="w"></span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">bt_le_conn_param</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">u16_t</span><span class="w"> </span><span class="n">interval_min</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">u16_t</span><span class="w"> </span><span class="n">interval_max</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">u16_t</span><span class="w"> </span><span class="n">latency</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">u16_t</span><span class="w"> </span><span class="n">timeout</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="cp">#if defined(CONFIG_BT_STACK_PTS)</span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w">  </span><span class="n">own_address_type</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="cp">#endif</span>
+<span class="p">};</span><span class="w"></span>
+</pre></div>
+</div>
+<p>此数据结构用来填充连接参数，interval_min：连接间隙最少值（0x0018），interval_max：连接间隙最大值(0x0028)，
+latency：指定为连接事件数的连接允许的最大从延迟。
+timeout：连接超时时间。</p>
+<p>配置该数据结构，如下：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">interval_min</span><span class="o">=</span><span class="n">BT_GAP_INIT_CONN_INT_MIN</span><span class="p">(</span><span class="mh">0x0018</span><span class="p">)</span><span class="w"></span>
+<span class="n">interval_max</span><span class="o">=</span><span class="n">BT_GAP_INIT_CONN_INT_MAX</span><span class="p">(</span><span class="mh">0x0028</span><span class="p">)</span><span class="w"></span>
+<span class="n">latency</span><span class="o">=</span><span class="mi">0</span><span class="w"></span>
+<span class="n">timeout</span><span class="o">=</span><span class="mi">400</span><span class="w"></span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">bt_conn</span></code>数据结构：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">bt_conn</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">u16_t</span><span class="w">                   </span><span class="n">handle</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w">                    </span><span class="n">type</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w">                    </span><span class="n">role</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="n">ATOMIC_DEFINE</span><span class="p">(</span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">BT_CONN_NUM_FLAGS</span><span class="p">);</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/* Which local identity address this connection uses */</span><span class="w"></span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w">                    </span><span class="n">id</span><span class="p">;</span><span class="w"></span>
+
+<span class="cp">#if defined(CONFIG_BT_SMP) || defined(CONFIG_BT_BREDR)</span>
+<span class="w">    </span><span class="n">bt_security_t</span><span class="w">           </span><span class="n">sec_level</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">bt_security_t</span><span class="w">           </span><span class="n">required_sec_level</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w">                    </span><span class="n">encrypt</span><span class="p">;</span><span class="w"></span>
+<span class="cp">#endif </span><span class="cm">/* CONFIG_BT_SMP || CONFIG_BT_BREDR */</span><span class="cp"></span>
+
+<span class="w">    </span><span class="cm">/* Connection error or reason for disconnect */</span><span class="w"></span>
+<span class="w">    </span><span class="n">u8_t</span><span class="w">                    </span><span class="n">err</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="n">bt_conn_state_t</span><span class="w">         </span><span class="n">state</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="n">u16_t</span><span class="w">                   </span><span class="n">rx_len</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">net_buf</span><span class="w">          </span><span class="o">*</span><span class="n">rx</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/* Sent but not acknowledged TX packets with a callback */</span><span class="w"></span>
+<span class="w">    </span><span class="n">sys_slist_t</span><span class="w">             </span><span class="n">tx_pending</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="cm">/* Sent but not acknowledged TX packets without a callback before</span>
+<span class="cm">    * the next packet (if any) in tx_pending.</span>
+<span class="cm">    */</span><span class="w"></span>
+<span class="w">    </span><span class="n">u32_t</span><span class="w">                   </span><span class="n">pending_no_cb</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/* Completed TX for which we need to call the callback */</span><span class="w"></span>
+<span class="w">    </span><span class="n">sys_slist_t</span><span class="w">             </span><span class="n">tx_complete</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">k_work</span><span class="w">           </span><span class="n">tx_complete_work</span><span class="p">;</span><span class="w"></span>
+
+
+<span class="w">    </span><span class="cm">/* Queue for outgoing ACL data */</span><span class="w"></span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">k_fifo</span><span class="w">           </span><span class="n">tx_queue</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/* Active L2CAP channels */</span><span class="w"></span>
+<span class="w">    </span><span class="n">sys_slist_t</span><span class="w">             </span><span class="n">channels</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="n">atomic_t</span><span class="w">                </span><span class="n">ref</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="cm">/* Delayed work for connection update and other deferred tasks */</span><span class="w"></span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">k_delayed_work</span><span class="w">   </span><span class="n">update_work</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">union</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">bt_conn_le</span><span class="w">   </span><span class="n">le</span><span class="p">;</span><span class="w"></span>
+<span class="cp">#if defined(CONFIG_BT_BREDR)</span>
+<span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">bt_conn_br</span><span class="w">   </span><span class="n">br</span><span class="p">;</span><span class="w"></span>
+<span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">bt_conn_sco</span><span class="w">  </span><span class="n">sco</span><span class="p">;</span><span class="w"></span>
+<span class="cp">#endif</span>
+<span class="w">    </span><span class="p">};</span><span class="w"></span>
+
+<span class="cp">#if defined(CONFIG_BT_REMOTE_VERSION)</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">bt_conn_rv</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="n">u8_t</span><span class="w">  </span><span class="n">version</span><span class="p">;</span><span class="w"></span>
+<span class="w">        </span><span class="n">u16_t</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">;</span><span class="w"></span>
+<span class="w">        </span><span class="n">u16_t</span><span class="w"> </span><span class="n">subversion</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="n">rv</span><span class="p">;</span><span class="w"></span>
+<span class="cp">#endif</span>
+<span class="p">};</span><span class="w"></span>
+</pre></div>
+</div>
+<p>此数据结构为当前连接数据结构，其中包括BLE蓝牙连接相关的参数，连接成功后该数据结构可以被用户调用。</p>
+</div>
+</div>
+
+
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="../../QA/index.html" class="btn btn-neutral float-right" title="QA" accesskey="n">下一页 <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="index.html" class="btn btn-neutral" title="&lt;no title&gt;" accesskey="p"><span class="fa fa-arrow-circle-left"></span> 上一页</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2020, Bouffalo Lab.
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> and ❤️  using a custom <a href="https://github.com/LinxiFan/Stanford-theme">theme</a> based on <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'../../',
+            VERSION:'release_bl_iot_sdk_1.6.40-2261-g15828f1f9',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="../../_static/jquery.js"></script>
+      <script type="text/javascript" src="../../_static/underscore.js"></script>
+      <script type="text/javascript" src="../../_static/doctools.js"></script>
+      <script type="text/javascript" src="../../_static/language_data.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>

@@ -1,0 +1,733 @@
+.. _ble-index:
+
+BLE
+==================
+
+Overview
+--------
+
+- Supported features of BLE:
+
+    + Bluetooth Host Features
+
+        + GAP Roles：Peripheral, Central，Observer and Broadcaster
+        - GATT Roles：Server and Client
+        - SMP
+        - persistent storage of Bluetooth-specific settings and data
+
+    + Bluetooth Mesh Features
+
+        + Relay, Friend Node, Low-Power Node (LPN) and GATT Proxy
+        - Provisioning bearers over PB-ADV and PB-GATT
+
+- Architecture of the BLE protocol stack：
+
+                        .. figure:: imgs/image1.png
+
+    + There are 3 main layers in total, which together form a complete Bluetooth low energy protocol stack.
+
+        + Host：THis layer lies below the application and consists of multiple (non-real-time) network and transport protocols that enable the application to communicate with peer devices in a standard and interoperable manner.
+        - Controller：The controller implements the link layer, a low-level real-time protocol that provides standard interoperability for over-the-air communications with the radio hardware. The Link layer handles packet reception and transmission, guarantees data delivery, and handles all link layer control procedures.
+        * Radio Hardware：Hardware implements the required analog and digital baseband functional blocks that permit the Link Layer firmware to send and receive in the 2.4GHZ band of the spectrum.
+
+- Bluetooth Host：
+
+                        .. figure:: imgs/image2.png
+
+    * Bluetooth Host layer implements all high-level protocols and profiles, and provides high-level APIs for applications.
+
+        - HCI: Host Controller Interface
+        - L2CAP: Logical Link Control and Adaptation Layer Protocol
+        - GATT: Generic Attribute Profile
+        - GAP: Generic Access Profile
+        - SMP: Security Manager Protocol
+
+- Application
+
+    * The application layer is where the user develops the actual Bluetooth application, including the necessary protocol stack parameter settings and calls of various functions. We analyze from the Bluetooth slave and Bluetooth master respectively.
+
+        * Slave 
+
+            - Related hardware and basic service initialization.
+            - Set ble advertising parameters including advertising interval, and advertising data, and scan response
+            - Add customized Gatt services.
+            - Start ble advertising.
+            - Handle events posted by ble stack, such as ble connection established event, and data from master, and so on.
+
+        * Master 
+
+            - Related hardware and basic service initialization.
+            - Set ble scan parameters and start ble scan.
+            - Initiate a connection with target peer device when target peer device is scanned.
+            - Handle events posted by ble stack, such as ble connection established event, data from slave, and so on.
+
+API Reference
+-------------
+
+- API Introduction
+
+``void ble_controller_init(uint8_t task_priority)``
+
+::
+
+    /**
+    * function      controller initialization.
+    * @param[in]    task_priority.
+    * @return       None.
+    */
+
+``int hci_driver_init(void)``
+
+::
+
+    /**
+    * function      HCI driver initialization.
+    * @param[in]    None.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_enable(bt_ready_cb_t cb)``
+
+::
+
+    /**
+    * function      Enable ble.
+    * @param[in]    Callback to notify the result.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_le_adv_start(const struct bt_le_adv_param *param,const struct bt_data *ad, size_t ad_len,const struct bt_data *sd, size_t sd_len)``
+
+
+::
+
+    /**
+    * function      Start ble advertising.
+    *
+    * @param[in]    param:  Advertising parameter.
+    * @param[in]    ad:     Data to be used in advertisement packets.
+    * @param[in]    ad_len: number of elements in ad.
+    * @param[in]    sd:     Data to be used in scan response packets.
+    * @param[in]    sd_len: Number of elements in sd.
+    * @return       0:Success, !=0:Fail.
+    */
+
+
+``int bt_le_adv_update_data(const struct bt_data *ad, size_t ad_len,const struct bt_data *sd, size_t sd_len)``
+
+
+::
+
+    /**
+    * function      Update advertisement and scan response data.
+    * @param[in]    ad:     Data to be used in advertisement packets.
+    * @param[in]    ad_len: Number of elements in ad.
+    * @param[in]    sd:     Data to be used in scan response packets.
+    * @param[in]    sd_len: Number of elements in sd. 
+    * @return       0:Success, !=0:Fail
+    */
+
+``int bt_le_adv_stop(void)``
+
+
+::
+
+    /**
+    * function      Stop ble advertising.
+    * @param[in]    None.
+    * @return       0:Success, !=0:Fail.
+    */
+
+
+``int bt_le_scan_start(const struct bt_le_scan_param *param, bt_le_scan_cb_t cb)``
+
+::
+
+    /**
+    * function      Start ble scanning.
+    * @param[in]    param: Scan parameters.
+    * @param[in]    cb: Callback to notify scan results.   
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_le_scan_stop(void)``
+
+::
+
+    /**
+    * function      Stop ble scanning.
+    * @param[in]    None.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_le_whitelist_add(const bt_addr_le_t *addr)``
+
+::
+
+    /**
+    * function      Add peer device ble address to the whitelist.
+    * @param[in]    addr:ble identity address.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_le_whitelist_rem(const bt_addr_le_t *addr)``
+
+::
+
+
+    /**
+    * function      Remove peer device ble address from the whitlist.
+    * @param[in]    addr:ble identity address.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_le_whitelist_clear(void)``
+
+
+::
+
+    /**
+    * function      Clear whitelist.
+    * @param[in]    None.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_le_set_chan_map(u8_t chan_map[5])``
+
+::
+
+    /**
+    * function      Set ble channel map.
+    * @param[in]    chan_map：channel map.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_unpair(u8_t id, const bt_addr_le_t *addr)``
+
+::
+
+    /**
+    * function      Clear pairing information.
+    * @param[in]    id：    Local identity(mostly just BT_ID_DEFAULT).
+    * @param[in]    addr：  rEMOTE ADDRESS, NULL or BT_ADDR_LE_ANY to clear all remote devices.
+    * @return       0:Success, !=0:Fail
+    */
+
+``int bt_conn_get_info(const struct bt_conn *conn, struct bt_conn_info *info)``
+
+::
+
+    /**
+    * function      Get connected device's information.
+    * @param[in]    conn：  Connection object.
+    * @param[in]    info：  Connection information object.
+    * @return       0:Success, !=0:Fail.
+    */
+
+
+``int bt_conn_get_remote_dev_info(struct bt_conn_info *info)``
+
+::
+
+    /**
+    * function      Get connected devices' information.
+    * @param[in]    info：  Connection information object.
+    * @return       Number of connected devices.
+    */
+
+``int bt_conn_le_param_update(struct bt_conn *conn,const struct bt_le_conn_param *param)``
+
+::
+
+    /**
+    * function      Update the connection parameters.
+    * @param[in]    conn：  Connection object.
+    * @param[in]    param： Updated connection parameters.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_conn_disconnect(struct bt_conn *conn, u8_t reason)``
+
+::
+
+    /**
+    * function      Disconnect from a remote device or cancel pending connection.
+    * @param[in]    conn：  Connection to disconnect.
+    * @param[in]    reason：Reason code for the disconnection.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``struct bt_conn *bt_conn_create_le(const bt_addr_le_t *peer,const struct bt_le_conn_param *param)``
+
+::
+
+    /**
+    * function      Initiate new ble connection to a remote device.
+    * @param[in]    peer：Remote address.
+    * @param[in]    param：Initial connection parameters.
+    * @return       Valid connection object on success or NULL otherwise.
+    */
+
+
+``int bt_conn_create_auto_le(const struct bt_le_conn_param *param)``
+
+::
+
+    /**
+    * function      Automatically connect to remote devices in whitelist.
+    * @param[in]    param：Connection parameeters.
+    * @return       0:Success, !=0:Fail
+    */
+
+``int bt_conn_create_auto_stop(void)``
+
+::
+
+    /**
+    * function      Stop automatic connection creation.
+    * @param[in]    None
+    * @return       0:Success, !=0:Fail
+    */
+
+``int bt_le_set_auto_conn(const bt_addr_le_t *addr,const struct bt_le_conn_param *param)``
+
+::
+
+    /**
+    * function      This function enables/disables automatic connection initiation. Every time the device loses the connection with peer, this connection will be re-established if connectable advertisement from peer is received.
+    * @param[in]    addr：Remote Bluetooth address.
+    * @param[in]    param：If non-NULL, auto connection is enabled with the given parameters. If NULL, auto connection is disabled.
+    * @return       0:Success, !=0:Fail
+    */
+
+``struct bt_conn *bt_conn_create_slave_le(const bt_addr_le_t *peer,const struct bt_le_adv_param *param)``
+
+::
+
+    /**
+    * function      Initiate directed advertising to a remote device.
+    * @param[in]    peer：Remote address.
+    * @param[in]    param：Directed advertising parameters.
+    * @return       Valid connection object on success or NULL otherwise.
+    */
+
+``int bt_conn_set_security(struct bt_conn *conn, bt_security_t sec)``
+
+::
+
+    /**
+    * function      Set security level for a connection. This function enable security (encryption) for a connection. If device is already paired with sufficiently strong key encypiton will be enabled. If link is already encrypted with sufficiently strong key this function does nothing.
+    * @param[in]    conn：Connection object.
+    * @param[in]    sec： Requested security level.
+    * @return       0:Success, !=0:Fail
+    */
+
+``bt_security_t bt_conn_get_security(struct bt_conn *conn)``
+
+::
+
+    /**
+    * function      Get security level for a connection.
+    * @param[in]    conn：Connection object.
+    * @return       Connection security level.
+    */
+
+
+``u8_t bt_conn_enc_key_size(struct bt_conn *conn)``
+
+::
+
+    /**
+    * function      Get encryption key size. If there is no security (encryption) enabled 0 will be returned.
+    * @param[in]    conn：Existing connection object.
+    * @return       Encryption key size.
+    */
+
+
+``void bt_conn_cb_register(struct bt_conn_cb *cb)``
+
+::
+
+    /**
+    * function      Register connection callbacks to monitor the state of connection.
+    * @param[in]    cb: Callback struct.
+    * @return       None.
+    */
+
+``void bt_set_bondable(bool enable)``
+
+::
+
+    /**
+    * function      Enable/disable bonding. Set/clear the Bonding flag in the Authentication Requirements of SMP Pairing Request/Response data.
+    * @param[in]    enable：1:enable bonding, 0: disable bonding.
+    * @return       None.
+    */
+
+``int bt_conn_auth_cb_register(const struct bt_conn_auth_cb *cb)``
+
+::
+
+    /**
+    * function      Register callbacks to handle authenticated pairing. Passing NULL unregisters a previous callbacks structure.
+    * @param[in]    cb：Callback struct.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_conn_auth_passkey_entry(struct bt_conn *conn, unsigned int passkey)``
+
+::
+
+    /**
+    * function      Reply with entered passkey. This function should be called only after passkey_entery callback from bt_conn_auth_cb structure was called.
+    * @param[in]    conn：Connection object.
+    * @param[in]    passkey：Entered passkey.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_conn_auth_cancel(struct bt_conn *conn)``
+
+::
+
+    /**
+    * function      Cancel ongoing authenticated pairing.
+    * @param[in]    conn：Connection object.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_conn_auth_passkey_confirm(struct bt_conn *conn)``
+
+::
+
+    /**
+    * function      Reply if incoming pairing was confirmed by user. This function should be called only after pairing confirm callback from bt_conn_auth_cb structure was called if user confirmed incoming pairing.
+    * @param[in]    conn: Connection object.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_conn_auth_pincode_entry(struct bt_conn *conn, const char *pin)``
+
+::
+
+    /**
+    * function      Reply with entered PIN code. This function should be called only after PIN code callback from bt_conn_auth_cb structure was called.
+    * @param[in]    conn: Connection object.
+    * @param[in]    pin： Entered PIN code.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_le_read_rssi(u16_t handle,int8_t *rssi)``
+
+::
+
+    /**
+    * function      Read the received signal strength indication(RSSI) value.
+    * @param[in]    handle：The handle for the connection for which the RSSI is to be read.
+    * @param[in]    rssi：Buffer to store the read rssi value.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_get_local_public_address(bt_addr_le_t *adv_addr)``
+
+::
+
+    /**
+    * function      Get local bluetooth public address.
+    * @param[in]    adv_addr: buffer to store the obatined local bluetooth public address.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_get_local_random_address(bt_addr_le_t *adv_addr)``
+
+::
+
+    /**
+    * function      Get local bluetooth random address.
+    * @param[in]    adv_addr: buffer to store the obatined local bluetooth random address.
+    * @return       0:Success, !=0:Fail.
+    */
+
+``int bt_set_tx_pwr(int8_t power)``
+
+::
+
+    /**
+    * function      Set ble tx power.
+    * @param[in]    power：  tx power value.
+    * @return       0:Success, !=0:Fail.
+    */
+
+Data Structure Reference
+------------------------
+
+``bt_le_adv_param``\ data structure：
+
+.. code:: c
+
+    /** LE Advertising Parameters. */
+    struct bt_le_adv_param {
+        /** Local identity */
+        u8_t  id;
+
+        /** Bit-field of advertising options */
+        u8_t  options;
+
+        /** Minimum Advertising Interval (N * 0.625) */
+        u16_t interval_min;
+
+        /** Maximum Advertising Interval (N * 0.625) */
+        u16_t interval_max;
+
+        #if defined(CONFIG_BT_STACK_PTS)
+        u8_t  addr_type;
+        #endif
+    };
+
+This data structure is used to configure advertising parameters, including local identification id, advertising option bit field, advertising interval. The advertising option bit field has the following values:
+
+.. code:: c
+
+    enum {
+        /** Convenience value when no options are specified. */
+        BT_LE_ADV_OPT_NONE = 0,
+
+        /** Advertise as connectable. Type of advertising is determined by
+            * providing SCAN_RSP data and/or enabling local privacy support.
+            */
+        BT_LE_ADV_OPT_CONNECTABLE = BIT(0),
+
+        /** Don't try to resume connectable advertising after a connection.
+            *  This option is only meaningful when used together with
+            *  BT_LE_ADV_OPT_CONNECTABLE. If set the advertising will be stopped
+            *  when bt_le_adv_stop() is called or when an incoming (slave)
+            *  connection happens. If this option is not set the stack will
+            *  take care of keeping advertising enabled even as connections
+            *  occur.
+            */
+        BT_LE_ADV_OPT_ONE_TIME = BIT(1),
+
+        /** Advertise using the identity address as the own address.
+            *  @warning This will compromise the privacy of the device, so care
+            *           must be taken when using this option.
+            */
+        BT_LE_ADV_OPT_USE_IDENTITY = BIT(2),
+
+        /** Advertise using GAP device name */
+        BT_LE_ADV_OPT_USE_NAME = BIT(3),
+
+        /** Use low duty directed advertising mode, otherwise high duty mode
+            *  will be used. This option is only effective when used with
+            *  bt_conn_create_slave_le().
+            */
+        BT_LE_ADV_OPT_DIR_MODE_LOW_DUTY = BIT(4),
+
+        /** Enable use of Resolvable Private Address (RPA) as the target address
+            *  in directed advertisements when CONFIG_BT_PRIVACY is not enabled.
+            *  This is required if the remote device is privacy-enabled and
+            *  supports address resolution of the target address in directed
+            *  advertisement.
+            *  It is the responsibility of the application to check that the remote
+            *  device supports address resolution of directed advertisements by
+            *  reading its Central Address Resolution characteristic.
+            */
+        BT_LE_ADV_OPT_DIR_ADDR_RPA = BIT(5),
+
+        /** Use whitelist to filter devices that can request scan response
+            *  data.
+            */
+        BT_LE_ADV_OPT_FILTER_SCAN_REQ = BIT(6),
+
+        /** Use whitelist to filter devices that can connect. */
+        BT_LE_ADV_OPT_FILTER_CONN = BIT(7),
+    };
+
+Refer to following configuration to configure ble advertising parameters：
+
+.. code:: c
+
+    param.id = 0;
+    param.options = (BT_LE_ADV_OPT_CONNECTABLE | BT_LE_ADV_OPT_USE_NAME | BT_LE_ADV_OPT_ONE_TIME);
+    param.interval_min = 0x00a0;
+    param.interval_max = 0x00f0;
+
+``bt_data``\ data structure：
+
+.. code:: c
+
+    struct bt_data {
+        u8_t type;
+        u8_t data_len;
+        const u8_t *data;
+    };
+
+This data structure is used to fill the data in tha advertising packet. Advertising data types are as follows.
+
+.. code:: c
+
+    Service UUID
+    Local Name
+    Flags
+    Manufacturer Specific Data
+    TX Power Level
+    Secure Simple Pairing OOB
+    Security Manager OOB
+    Security Manager TK Value
+    Slave Connection Interval Range
+    Service Solicitation
+    Service Data
+    Appearance
+    Public Target Address
+    Random Target Address
+    Advertising Interval
+    LE Bluetooth Device Address
+    LE Role
+    Uniform Resource Identifier
+    LE Supported Features
+    Channel Map Update Indication
+
+Below is an example to configure an advertising data with this data structure：
+
+.. code:: c
+
+    struct bt_data ad_discov[] = {
+        BT_DATA_BYTES(BT_DATA_FLAGS, (BT_LE_AD_GENERAL | BT_LE_AD_NO_BREDR)),
+        BT_DATA(BT_DATA_NAME_COMPLETE, "BL602-BLE-DEV", 13),
+    };
+
+``bt_le_scan_param``\ data structure：
+
+.. code:: c
+
+    /** LE scan parameters */
+    struct bt_le_scan_param {
+        /** Scan type (BT_LE_SCAN_TYPE_ACTIVE or BT_LE_SCAN_TYPE_PASSIVE) */
+        u8_t  type;
+
+        /** Bit-field of scanning filter options. */
+        u8_t  filter_dup;
+
+        /** Scan interval (N * 0.625 ms) */
+        u16_t interval;
+
+        /** Scan window (N * 0.625 ms) */
+        u16_t window;
+    };
+
+This data structure is used to construct scan parameters.
+type：BT_LE_SCAN_TYPE_ACTIVE（0x01）、BT_LE_SCAN_TYPE_PASSIVE(0x00).
+filter_dup：Bit0, filter duplicates. bit1: filter using whitelist.
+interval：Scan interval.
+window：Scan window.
+
+Below is an example to configure ble scan parameters:
+
+.. code:: c
+
+    scan_param.type = BT_LE_SCAN_TYPE_PASSIVE
+    scan_param.filter_dup = 0x00
+    interval=BT_GAP_SCAN_SLOW_INTERVAL_1
+    window=BT_GAP_SCAN_SLOW_WINDOW_1
+
+
+``bt_le_conn_param``\ data structure：
+
+.. code:: c
+
+    /** Connection parameters for LE connections */
+    struct bt_le_conn_param {
+        u16_t interval_min;
+        u16_t interval_max;
+        u16_t latency;
+        u16_t timeout;
+
+        #if defined(CONFIG_BT_STACK_PTS)
+        u8_t  own_address_type;
+        #endif
+    };
+
+This data structure is used to construct ble connection parameters.
+interval_min：Minimum connection interval.
+interval_max：Maximum connection interval.
+latency：Slave latency for the connection in number of connection events.
+timeout：Supervision timeout for the LE link.
+
+Below is an example to configure ble connection parameters：
+
+.. code:: c
+
+    interval_min=BT_GAP_INIT_CONN_INT_MIN(0x0018)
+    interval_max=BT_GAP_INIT_CONN_INT_MAX(0x0028)
+    latency=0
+    timeout=400
+
+``bt_conn``\ data structure：
+
+.. code:: c
+
+    struct bt_conn {
+        u16_t			handle;
+        u8_t			type;
+        u8_t			role;
+
+        ATOMIC_DEFINE(flags, BT_CONN_NUM_FLAGS);
+
+        /* Which local identity address this connection uses */
+        u8_t                    id;
+
+    #if defined(CONFIG_BT_SMP) || defined(CONFIG_BT_BREDR)
+        bt_security_t		sec_level;
+        bt_security_t		required_sec_level;
+        u8_t			encrypt;
+    #endif /* CONFIG_BT_SMP || CONFIG_BT_BREDR */
+
+        /* Connection error or reason for disconnect */
+        u8_t			err;
+
+        bt_conn_state_t		state;
+
+        u16_t		        rx_len;
+        struct net_buf		*rx;
+
+        /* Sent but not acknowledged TX packets with a callback */
+        sys_slist_t		tx_pending;
+        /* Sent but not acknowledged TX packets without a callback before
+        * the next packet (if any) in tx_pending.
+        */
+        u32_t                   pending_no_cb;
+
+        /* Completed TX for which we need to call the callback */
+        sys_slist_t		tx_complete;
+        struct k_work           tx_complete_work;
+
+
+        /* Queue for outgoing ACL data */
+        struct k_fifo		tx_queue;
+
+        /* Active L2CAP channels */
+        sys_slist_t		channels;
+
+        atomic_t		ref;
+
+        /* Delayed work for connection update and other deferred tasks */
+        struct k_delayed_work	update_work;
+
+        union {
+            struct bt_conn_le	le;
+    #if defined(CONFIG_BT_BREDR)
+            struct bt_conn_br	br;
+            struct bt_conn_sco	sco;
+    #endif
+        };
+
+    #if defined(CONFIG_BT_REMOTE_VERSION)
+        struct bt_conn_rv {
+            u8_t  version;
+            u16_t manufacturer;
+            u16_t subversion;
+        } rv;
+    #endif
+    };
+
+This data structure contains the connection object of a specific link, including ble connection parameters. Application layer can obtain this connection object once connection is established successfully.
+
+

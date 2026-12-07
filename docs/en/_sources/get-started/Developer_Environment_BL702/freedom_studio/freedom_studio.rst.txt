@@ -1,0 +1,128 @@
+Freedom Studio
+================
+
+This document serves as a guide for utilizing Freedom Studio. To begin, download Freedom Studio from the \ ``https://github.com/sifive/freedom-studio/releases``\ ，Ensure to download version ``FreedomStudio-2019-08-2`` ； Note that Freedom Studio operation necessitates the presence of a JDK environment。
+
+
+JDK Installation 
+-----------------
+
+-  Obtain the JDK from the official \ ``https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html``\, Follow the step-by-step installation instructions:
+
+.. figure:: imgs/image29.png
+   :alt: 
+   
+.. figure:: imgs/image30.png
+   :alt: 
+   
+.. figure:: imgs/image31.png
+   :alt:  
+   
+.. figure:: imgs/image32.png
+   :alt: 
+
+Project Import
+-------------------
+
+-  Initiate **Freedom Studio** and access the toolbar. Navigate to  **File** > **import** Select **General** > **Existing Projects into Workspace** to import your project.。
+
+.. figure:: imgs/image01.png
+   :alt: 
+
+.. figure:: imgs/image02.png
+   :alt: 
+   
+   
+Configuring Launch Files
+-------------------
+	
+	-  Locate and choose **Debug Configurations** within the project. If configurations such as ``bl_iot_sdk_debug_freedom_studio_win_bl702`` are present upon import, this section can be skipped；
+	
+	.. figure:: imgs/image28.png
+	   :alt:
+	   
+	-  If no launch files are detected post-import, create a new launch file for debugging purposes. This example configures ``bl_iot_sdk_debug_freedom_studio_win_bl702``；Select **Debug Configurations** as shown in the figure；
+	 
+	.. figure:: imgs/image16.png
+	   :alt:
+	   
+	- Double-click on **SiFive GDB OpenOCD Debugging** to create a new launch configuration file and select it as shown；
+   
+	.. figure:: imgs/image17.png
+	   :alt:
+	   
+	- Within the **Main** tab, include the project's ``ELF file`` requiring debugging. If unavailable, compile the project to generate it.；
+	
+	.. figure:: imgs/image18.png
+	   :alt:
+	   
+	- The **Target DTS** options emain at default settings：
+	
+	.. figure:: imgs/image19.png
+	   :alt:
+	   
+	- Access the **Debugger** tab for configuration. Typically, the ``if_rv_dbg_plus.cfg``, ``tgt_702_xip.cfg``, and ``702.init`` files are situated in the project's debug directory.
+	
+	.. figure:: imgs/image20.png
+	   :alt:
+	   
+	.. figure:: imgs/image21.png
+	   :alt:
+
+	- In the **Startup** tab, select the **Pre-run/Restart reset** option for automatic device reset upon clicking the **Reset button** in Debug mode.
+	
+	.. figure:: imgs/image22.png
+	   :alt:
+	
+	- Place a breakpoint at the ``bl702_main`` function where the program halts post-device initiation.
+	
+	.. figure:: imgs/image23.png
+	   :alt:	
+	   
+	- In the **Config** tab, designate the **Target Architecture** to **riscv:rv32**
+	
+	.. figure:: imgs/image24.png
+	   :alt:
+	   
+	- The **Source** tab should maintain default settings
+	
+	.. figure:: imgs/image25.png
+	   :alt:
+	   
+	- Configure the **Common tab** accordingly：
+	
+	.. figure:: imgs/image26.png
+	   :alt:
+		   
+Debug
+-------------------
+
+-  Connect the **Sipeed RV-Debugger Plus** to the device via JTAG, the debugger is connected to the computer via USB
+
+.. figure:: imgs/image35.png
+	:width: 4.5in
+   	:alt:
+
+-  Within ``Freedom Studio`` navigate to ``Debug Configurations``, Click the corresponding Debug button to start debugging:
+   
+-  Opt for the ``bl_iot_sdk_debug_freedom_studio_win_bl702`` configuration to reset and rerun the device
+-  Alternatively, select the ``bl_iot_sdk_debug_freedom_studio_win_attach_bl702`` configuration to connect to the device without resetting it
+
+.. figure:: imgs/image11.png
+   :alt:
+   
+.. figure:: imgs/image09.png
+   :alt:
+   
+-  When the ``bl_iot_sdk_debug_freedom_studio_win_bl702`` configuration is chosen, the program stops at the ``void bl702_main()`` function. Utilize the following buttons for respective functions
+
+   -  **Step Into（F5）** to delve into a function and continue single-stepping；
+
+   -  **Step Over (F6)** to advance over a function without entering it, treating the entire call as a single step.
+
+   -  **Return (F7)** to exit a function, complete the remaining steps, and revert to the calling function.
+
+.. figure:: imgs/image05.png
+   :alt:
+
+

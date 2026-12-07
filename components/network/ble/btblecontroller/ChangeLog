@@ -1,0 +1,552 @@
+# Changes
+
+## 2026-11-26
+1.[BL618DG] Update ble RSSI conversion algorithm.
+
+## 2026-11-19
+1. [BL616][BL616CL][BL618DG][BL702L] Build the FreeRTOS port with the Bouffalo SDK application for controller libraries built.
+
+## 2026-11-09
+1. [BL616CL] Add m0s1s controller library.
+
+## 2026-11-09
+1.[BL616]Fix non-retention heap corruption after BLE low-power wakeup when CONFIG_BLE_USING_DYNAMIC_RAM is enabled.
+
+## 2026-11-06
+1. [BL616CL] Add m4s1 controller library.
+
+## 2026-11-03
+1. Fix slave latency calculation when the instant event counter wraps around.
+
+## 2026-10-28
+1. [BL616CL] Add m10s1 controller library.
+
+## 2026-10-19
+1.[BL616CL]Fix an issue that BLE init will stuck if PDS is enabled before BLE init.
+
+## 2026-10-09
+1. [BLE scan] Fix CVE-2023-4424: while scanning, lld_scan_process_pkt_rx() could read an advertiser address from a malformed legacy advertising PDU whose payload was too short. Check the received payload length before address parsing: require at least six bytes, or exactly twelve for ADV_DIRECT_IND, and release invalid RX descriptors.
+
+## 2026-09-23
+1.[BL702L]Add current Bouffalo SDK support for the btblecontroller.
+2.[BL702L]Compared with the IOT SDK, the current Bouffalo SDK does not yet support: UART HCI transport, BLE PDS low power (not verified on hardware).
+
+#### 2026-09-23
+1.Add api to set bluetooth public address.
+
+#### 2026-09-18
+1.[BL618DG]Implement APIs to support ble link in LPFW.
+
+## 2026-09-11
+1.[BR/EDR] allow a valid EIR report after an FHS-only inquiry result.
+
+## 2026-09-10
+1.[BR/EDR]Protect ACL TX buffer allocation and release with interrupt critical sections to prevent free-list corruption and buffer allocation failures during concurrent host TX and controller interrupt processing.
+
+## 2026-09-07
+1.[BL618DG] Change the channel assessment threshold from 50% to 80% of the median valid-channel value.
+
+## 2026-09-03
+1.[BR/EDR]Fix an occasional controller assert during Active/Sniff mode transitions.
+
+## 2026-08-19
+1.[BL618DG]Add BL618DG shared-RF control APIs to force Bluetooth-only or WiFi.
+
+## 2026-08-18
+1.Add reserved APIs to get/set BT coex priority of SCO/ACL traffic (not wired into any flow yet).
+
+## 2026-08-13
+1. Add UART HCI transport and unify the UART driver into a single runtime-configurable source.
+
+## 2026-08-07
+1.[BL618DG]Pass to LPFW whether the next BLE wake is for ble event programming.
+2.[BL618DG]On both app firmware and LPFW ble wakeup paths, resync co time after a long sleep and process expired timers in app firmware.
+
+## 2026-07-31
+1.[BL702L]Allow external control of btble simple logging.
+
+## 2026-07-29
+1.[BL618DG]Add an API to restore BLE advertising and handle connection indication in app firmware when transitioning from lpfw to app.
+
+## 2026-07-24
+1. [BL616/BL618DG] Add ble1m4s1bredr1 controller library.
+
+## 2026-07-023
+1.[BL618DG]Add BLE LP FW info recording and query API.
+
+## 2026-07-021
+1.[BL616L]Change the ble power min value.
+2.[BL618DG]Change the ble/bt power min value.
+3.[BL618DG]Implement hardware K 32K interface and result retrieval.
+
+## 2026-07-02
+1. Fix controller-to-host ACL flow control for external HCI TL transports.
+
+##2026-06-30
+1.Reject initiator connection if a link with same peer already exists.
+
+## 2026-06-18
+1.[BL618DG]Fix rx failure in slave device at sniff anchor point sometimes.
+2.[BL618DG]Fix EBQ issue: Fix power control test failures and T_IFS timing.
+3.[BL616CL]Fix EBQ issue: Fix power control test failures.
+
+## 2026-06-17
+1.Fix EBQ issue: Fix the issue of missing scheduling of subsequent CIS subevents in certain corner case.
+2.Fix EBQ issue: Fix the issue of CIS subevent scheduling conflict with ACL scheduling.
+
+## 2026-06-12
+1.Fix ChSel field in ADV_NONCONN_IND and ADV_SCAN_IND to comply with the Bluetooth Core Specification.
+
+## 2026-06-08
+1. [BL616/BL618DG] Add ble1m10s1bredr1 controller library (7 ACL + 3 BLE, 64K EM).
+2. Make CONFIG_CON_ACL configurable, driven by controller library variant.
+
+## 2026-06-04
+1. [BL616/BL616CL/BL618DG] Add continuous (infinite) TX test payload codes 0xC0-0xC7 to the LE TX test (le_tx_test).
+
+## 2026-05-13
+1. Support extended advertising at BL702L.
+
+## 2026-04-16
+1. Add get mac api in adv only mode.
+
+## 2026-04-10
+1. Support beacon only using controller api, enable CONFIG_BLE_BEACON_ONLY to open this feature.
+
+## 2026-04-07
+1. [BL616/BL618DG] Fix BR/EDR slave-to-master role switch failure on first boot: the BT radio TX/RX path delay registers were left at HW default 0 because RF reset was skipped, breaking role-switch FHS timing compensation. Program the canonical values during RF initialization so the link driver reads correct delays.
+2. [BR/EDR] When role switch policy is not enabled, reject incoming role switch requests with "Role Change Not Allowed" instead of "Unsupported Remote Feature", matching the spec and preventing some peers from retrying indefinitely.
+
+## 2026-03-27
+1.[BL616CL]Fix the issue that the device may fail to enter ble deep sleep mode on the next attempt after software wakeup from BLE deep sleep.
+
+## 2026-03-25
+1.[BL616CL/BL702L]Disable BLE WLAN coexistence connection keep feature. BL702L is BLE-only (no WLAN), BL616CL disabled for ROM code builds.
+
+## 2026-03-23
+1.Fix a BlueZ initialization failure caused by the fact that btblecontroller's local supported commands include the HCI Set Default PHY command, even though PHY update functionality is not supported.
+
+## 2026-03-19
+1. Optimize BLE coexistence priority boost timing to event boundary for better BLE/WiFi fairness. Boost priority at event start instead of scheduling phase, reducing WiFi blocking time by ~90%.
+2. fix: WiFi MAC recovery by blocking ACK/BA auto-response during BLE priority boost period.
+
+## 2026-03-16
+1.[BL702L]If only BLE legacy advertising is active, put BLE into a lightweight mode for transmitting advertisements after waking up from PDS(power down sleep) to reduce power consumption.
+
+## 2026-03-16
+1.[BL616CL]Add bl616cl specific RISC-V architecture options.
+
+## 2026-03-06
+1. Properly clean up PDS allocated resources in BLE controller deinit.
+
+## 2026-02-24
+1. refactor: Replace manual bit operations with dedicated getter/setter functions in BLE coexistence priority management.
+
+## 2026-02-06
+1. fix: BLE coexistence priority boost for CRC/RX timeout/Length/LLID/SN/RXNESN errors.
+
+## 2026-02-02
+1.[BL616CL/BL616]Bound __EM_SIZE in ld file to CONFIG_EM_SIZE
+
+## 2026-01-23
+1.[BL616CL]Add ble m2s1 and m0s1 libs for BL616CL.
+
+## 2026-01-21
+1.Fix EBQ issue: Fix end isr not generated caused by commit(bfe34725).
+2.Fix EBQ issue: T_IFS + 1us for 125k Coded phy rx2tx.
+3.Fix EBQ issue: Fix the probabilistic failure to update connection parameters.
+4.Fix EBQ issue: Change the max tx power to 0x14 when do EBQ tests.
+5.Fix EBQ issue: Optimise scan rssi.
+
+## 2026-01-21
+1.[BL616CL]Add ble mfg lib for BL616CL.
+
+## 2026-01-20
+1.Fix EBQ issue: Correct the way to calculate time_offset in iso framed seg.
+2.Fix EBQ issue: Correct the way to approximates the duration of the periodic advertising chain.
+
+## 2026-01-08
+1.Fix issue of no adv report in some corner case during ble scan.
+
+## 2026-01-07
+1.Resolving the issue of inoperative CTS Flow Control in HCI UART.
+2.Configure uart pin if hci dma uart is disabled.
+
+## 2025-12-03
+1. dynamically boosts BLE M2 priority to 0xF when approaching connection timeout to prevent connection disconnection in WLAN coexistence scenarios.
+
+## 2025-11-28
+1.Optimize connection parameter update handling for multi-connection scenarios.
+
+## 2025-11-24
+1.[BL616][BL618DG][BL702L]Fix the crash issue when the remaining EM is not used by ke memory.
+
+## 2025-11-20
+1. Send voice data over hci also for qualification test.
+2. Rejects the HCI read OOB extended data command when both the Secure Connections (Host Support) and Secure Simple Pairing (Host Support) bits are not set.
+3. Set BR/EDR's tx power to the max value for qualification test.
+
+## 2025-11-19
+1.[BL618DG]Write and read the deepsleep related registers based on 40MHz cycles.
+
+## 2025-11-18
+1.[BL618DG]Set combo path as default setting.
+
+## 2025-11-12
+1.[BL618DG]Correct ble T_IFS over 1M PHY on fpga.
+
+## 2025-11-04
+1. Ensure the minimum tx power set to br/edr is 0 dbm when decreasing tx power.
+
+## 2025-10-31
+1.[BL618DG]Make bluetooth get mac address from efuse.
+
+## 2025-10-21
+1. Added new BLE event priority configuration APIs for controller.
+
+## 2025-10-20
+1. Fix the CONFIG_BLE_ACT_MAX number of ble1m10s1bredr0 lib  to resolve resource insufficiency issues.
+
+## 2025-10-16
+1.[BL616CL][BL618DG]Fix issue found in EBQ test:btblecontroller doesn't report hci number of complete packet event when it rejects the hci iso tx data because tx path from host to controller is not set up.
+2.[BL616CL]Fix issue found in EBQ test:BIS receiver triggers a synchronization timeout window widening value has reached its limit.
+3.[BL616CL][BL618DG]Fix issue found in EBQ test:The count of hci number of complete packet event reported by cis is less than expected in some corner case.
+
+## 2025-10-15
+1.[BL618DG]Fix an error when receive disconnect command during send cis req, and cis req is reject.
+2.[BL618DG]T_IFS + 1us for 1M rx2tx
+
+## 2025-10-15
+1.[BL618DG]Fix the issue that BIS receiver fails to receive the second BIS event's packet.
+2.[BL616CL][FPGA]Fix issue found in EBQ test: A crash occurred when the hci layer was retrieving the length of the returned event.
+3.[BL616CL][FPGA]Fix issue found in EBQ test: T_IFS is small (about 147us) when rx is on 500k coded phy.
+
+## 2025-09-24
+1.[BL616][BL618DG]Use common config a macro for Bouffalo_SDK
+
+## 2025-09-11
+1. [BL618DG]Use HZ32M to calculate sleep time.
+
+## 2025-09-09
+1.Enhance btble controller port layer.
+
+## 2025-09-05
+1.[BL618DG]Fix rx2tx T_IFS < 148us when using coded 500k phy;
+2.[BL618DG]Change access address error register address.
+
+## 2025-09-04
+1.[BL616] calling specified phyrf configuration API
+
+## 2025-08-26
+1.[BL616]Only do sw pds reset during btblecontroller initialization if PDS is enabled to avoid USB disconnection in wlan&ble transparent transmission firmware.
+
+## 2025-08-06
+1. [BL618DG]Change the ble rx rssi conversion.
+
+## 2025-07-23
+1.[BL702L]Create a rom patch to fix the assert issue in end isr because et status is 0 which is unexpected.
+
+## 2025-07-18
+1.Unify chip-specific directory naming to use full chip names.
+
+## 2025-07-17
+1.[BL618DG]Add tmp rf_force_switch to enable bluetooth RF 2G Path.
+
+## 2025-07-10
+1.[BL618DG]Change the hci uart pin config.
+
+## 2025-07-03
+1.[bl616][BL616CL][BL618DG]Support entering long-term sleep when there is no BLE activity.
+
+## 2025-07-02
+1. [BL618DG] Add BL618DG support BT feature.
+
+## 2025-06-16
+1. Integrate DTM HCI CMD header files to prevent inconsistencies between MFG and standard HCI CMD header files.
+
+## 2025-06-11
+1. [BL618DG] Add BL618DG support (under verfication).
+
+## 2025-06-10
+1.[bl702L][bl616]To avoid sleep problems, it is forbidden to do software wakeup when the remaining sleep time is less than or equal to 1ms.
+
+## 2025-06-03
+1.[BL616]Support HCI over SPI interface.
+
+## 2025-05-27
+1.[BL702L]Fix the issue that it fails to establish ble link when using ble rom code becuase of one mismatched structure.
+
+## 2025-05-12
+1.[BL616]Fix the order error of SET_MIN_ENC_KEY_SIZE command.
+2.[BL616]Send the command status event before the synchronous connection complete event.
+
+## 2025-05-06
+1.[BL616]Revert the conversion of BT RSSI.
+2.[BL616]Fix the default setting issues for esco remote loopback mode.
+3.Fix compilation warnings in btblecontroller.
+
+## 2025-04-30
+1.[bl702L][bl616]Add an API to return btblecontroller's state,which includes Active, Sleep, and Wakeup Ongoing states.
+
+## 2025-04-23
+1.[BL616]Create BLE only uarthci lib.
+
+## 2025-04-17
+1.[BL702L][BL616]Elaborate the return values of btble_controller_sleep.
+2.[BL702L]Create a rom patch to fix the assert issue in end isr because et status is 0 which is unexpected.
+
+## 2025-04-15
+1.[BL616]Reschedule AFH timer if master is in STOP mode.
+2.[BL616]Fix the wrong conversion of BT rssi.
+
+## 2025-04-11
+1.[BL616]Fix an issue that BLE init will stuck if PDS is enabled before BLE init.
+
+## 2025-04-10
+1.[BL616] [BL702L]Enabled IRQ protection during the Software Wakeup configuration process.
+2.[BL616] Fixed rwip_delta_sleep_time calculation failure in Software Wakeup mode.
+
+## 2025-04-09
+1.[bl616L]Support bl616L and test on fpga.
+
+## 2025-03-31
+1.[bl702L]Create a rom patch to fix the assert issue which occurs when the event's start instant is passed in btblecontroller rom code.
+
+## 2025-03-14
+1.[BL616]Report the HCI_Encryption_Change V2 event if the HCI_Set_Min_Encryption_Key_Size command is supported and 
+the Min_Encryption_Key_Size is set. 
+
+## 2025-03-11
+1.[BL616]Fix the issue that cisPayloadCounter is wrong in cis tx test mode in EBQ test.
+2.[BL616]Support bredr hci_set_min_enc_key_size in supported commands to avoid issue in EBQ test.
+
+## 2025-03-07
+1.[BL616]Enable btblecontroller privacy feature to avoid assert issue in co time.
+
+## 2025-03-05
+1.[BL616]Fix iso bugs found in EBQ test.
+
+## 2025-02-24
+1. Fix two issues for BR/EDR EBQ test cases HCI/CCO/BI-35-C and HCI/SCO/BV-09-C.
+
+## 2025-02-17
+1.[BL616][BL702l] Avoid conflict when slave and master using using the last resouce at the same time.
+
+## 2025-02-10
+1.[BL616] Add uarthci library.
+
+## 2025-02-06
+1.[BL616]ble1m0s1sbredr0 Support DTM.
+
+## 2025-01-14
+1.[bl702L][BL616]Fix assert issue because the order of events in wait list is wrong in some corner case.
+2.[bl702L][BL616]Fix the assert issue in the case that conneciton update indication processing is interrupted by isr in some corner case.
+
+## 2025-01-03
+1.[BL616]Add sco/esco API used by audio codec.
+
+## 2024-12-31
+1.[BL702L]Correct CONFIG_EM_SIZE in libbtblecontroller_702l_m4s1p.a.
+
+## 2024-12-25
+1.[BL616]Fix some issues of EBQ bt test
+
+## 2024-12-23
+1.[BL616]Fix the assert issue caused by a risk issue of conneciton update indication processing in a corner case. This issue has fixed on bl702L.
+
+## 2024-12-19
+#1.[bl702L]In libbtblecontroller_702l_uarthcilp.a, fix the issue that device enters into pds with a long time while ble activities exist because it detects that there is no ble activities unexpectedly.
+
+## 2024-12-10
+#1.[BL702L]In libbtblecontroller_702l_uarthcilp.a, support two different advertising payloads in one advertising interval.
+
+## 2024-11-22
+1.[bl702L]]Fix the timer assert issue in btblecontroller only mode because it doesn't do ble software wakeup when it receives hci command in ble sleep mode.
+
+## 2024-11-21
+1.[bl616]Fix the issue of rf radio test.
+
+## 2024-11-04
+1.[bl702L]Make btblecontroller rom code be able to used in btblecontroller only mode.
+
+## 2024-10-30
+1.[bl616]Support LE read buffer size v2 command when iso feature was disabled.
+
+## 2024-10-22
+1.[bl616][bl702L] Fix the issue that direct address type was rpa in le advertising report when rx address was public.
+
+## 2024-10-21
+1.[bl702L]For different RTOS porting, add an API to process messages for btblecontroller task.
+
+## 2024-10-18
+1.[bl702L][BL616]Fix the issue that btlecontroller doesn't respond for hci commands which are not supported.
+
+## 2024-10-16
+1.[bl702L]Upgrade the functionality of uart.c to make UART communication use DMA by default.
+
+## 2024-10-16
+1.[BL616]Update the code of getting btblecontroller software version
+2.[BL616]Add compiling flag for qualification
+
+## 2024-10-15
+1.[BL616]Fix some issues of EBQ test
+
+## 2024-10-11
+1.[bl702L][BL616]Fix btblecontroller assert issue when slave eixts latency state in advance to send data. This issue is caused by that slave updates new connection parameters before the expect instant when latency appiled.
+
+## 2024-09-24
+1.[bl616]Fix some issues of EBQ test
+
+##2024-09-24
+1.[bl702L][BL616]Implement btblecontroller_printf in bl_iot_sdk, and use btblecontroller_printf to print in btblecontroller.
+2.[bl702L][BL616]Distinguish different return value of btblecontroller sleep function.
+
+## 2024-09-13
+1.[bl702L]Relocate hci_uart_lp driver.
+
+## 2024-09-13
+1.[bl702L][BL616]Fix ble link lost issue when ble tx power is negative.
+
+## 2024-09-06
+1.[bl702L][BL616]Add a hci vendor command to get btblecontroller's sdk version. Add an API for application layer to set sdk version. This is used when btblecontroller is a single image without blestack.
+
+## 2024-09-03
+1.[BL702L]Add btblecontroller_702l_m0s4p.
+
+## 2024-08-26
+1.[bl702L]Optimize maximum throughput for bl702L
+
+##2024-08-19
+1.[bl702L][bl616]Fix link lost issue in a corner case when slave's latency is applied.
+
+## 2024-07-22
+1.[bl702L]Add btblecontroller_702l_uarthcilp.
+
+## 2024-07-22
+1.[bl702L][BL616]For controller only mode, support the hci command of system reset.
+
+## 2024-07-18
+1.[BL702L]Add btblecontroller_702l_uarthci.
+2.[bl702L][BL616]Optimize btblecontroller's os queue. Not make btblecontroller's os task post message to btblecontroller's os queue.
+
+## 2024-07-17
+1.[bl702L][BL616]Fix the assert issue caused by an unexpected handling which happens between ble llcp reqeust timeout and ble connection timeout.
+
+## 2024-07-16
+1.[bl702L][BL616]Fix the issue that controller fails to accept acl data from on-chip host because controller doesn't have available tx buffer.
+
+## 2024-07-15
+1.[BL616][BL702L]Add api to set/delelte private key.
+
+## 2024-07-09
+1.[BL616]Fix ble and wifi coex issue.
+
+## 2024-07-08
+1.[bl702L][BL616]Fix conection timeout issue caused by anchor point calculate error when doing connection parameter update.
+
+## 2024-06-24
+1.[BL616]Add a vendor command for setting br/edr tx power.
+
+## 2024-06-21
+1.[BL616][BL702L]do coredump when assert triggered.
+2.[BL616]Fix an assert issue which happens when doing ble extended create_connection because of an unassigned variable.
+
+## 2024-06-17
+1.[bl702L][bl616]Fix the memory leak issue that the allocated memory for ble tx acl packet in hci layer is not released in case that disconnected state is detected.
+
+## 2024-06-14
+1.[bl616]Fix the issue that extended adv packets are discarded unexpectedly.
+
+## 2024-06-13
+1.[bl702L][bl616]Report number complete packets event to blestack when disconnected if there are acl packets not sent out successfully. Otherwise, blestack's tx thread may not work properly in some corner case.
+
+## 2024-06-06
+1.[bl702L][bl616]For mfg firmware，support hci commads of le_rx_test_v1_cmd, le_tx_test_v1_cmd and read bluetooth address.
+
+## 2024-06-04
+1.[BREDR][FEATURE] Sets the minimal size of encryption key.
+
+## 2024-05-30
+1.[bl702L][bl616]Fix ble link loss issue because of an unexpected controller's sleep time in some corner cases.
+
+## 2024-05-14
+1.[bl702L][bl616]Fix an assert issue caused by an unexpected adv parameter field in a corner case.
+
+## 2024-04-01
+1.[bl702L]In mfg test,use a weak funtion to print out logging instead of using printf directly.
+
+## 2024-03-15
+1.[bl702L]Bring up BL702L_A1 with btblecontroller rom code.
+
+## 2024-03-07
+1.[BL616]Add the codes for bouffalo sdk mfg
+
+## 2024-02-22
+1.[BL616]Fix the issues of code scan
+
+## 2024-02-05
+1.[BL616]Update the function of getting mac address from efuse
+
+## 2024-02-01
+1.[BL616]Fix the issues of code scan
+
+## 2024-01-25
+1.[BL702L]Fix the assert issue caused by a risk issue of conneciton update indication processing in a corner case.
+
+## 2023-12-19
+1.[BL616][BL702L]Fix the issue that ble connection will be disconnected with reason 0x22(LMP response timeout) when central and peripheral devices sent connection parameter request at the same time.
+
+## 2023-11-30
+1.[BL702L][bl616]fix the issue that it fails to add device to resolving list.
+
+## 2023-11-30
+1.[BL616]fix crash caused by btblecontroller irq not disable and clear.
+
+## 2023-11-2
+1.[BL616/BL702L]Add the feature of setting ble connection window.
+
+## 2023-10-11
+1.[BL702L]Add btblecontroller_702l_m4s1p.
+
+## 2023-10-08
+1.[BL702L]Add btblecontroller_702l_m0s2p.
+
+## 2023-09-27
+1.[BL702L][BL616]Optimize ble active scan.
+
+## 2023-09-21
+1.[BL702L][BL616]Fix the issue that ble may not be able to sleep in a corner case.
+
+## 2023-07-20
+1.[BL702L]Add btblecontroller_702l_m8s1p, and remove btblecontroller_702l_m8s1.
+
+## 2023-06-14
+1.[BL702L][BL616]Add API to set stack size of btblecontroller task.
+
+## 2023-06-13
+1.[BL702L]Enable ble privacy in btblecontroller_702l_m1s1p and btblecontroller_702l_m2s1p.
+
+## 2023-06-06
+1.[BL616/BL702L]Add the function of calculating ble tx/rx throughput.
+
+## 2023-06-05
+1.[BL702L]Fix ble link loss issue because of sleep compensation time error in deep sleep cases.
+
+## 2023-05-06
+1.[BL702L]Add btblecontroller_702l_m2s1p library.
+
+## 2023-05-05
+1.[BL702L][BL616]Fix the issue that acl data from host cannot be accepted by controller in some corner case. 
+
+## 2023-05-04
+1. [BL702L]add new API btble_controller_sleep_init to initialize BLE sleep function.
+2. [BL616]fix a bug that btble controller may not wakeup immediately in some corner case.
+
+## 2023-04-20
+1. [BL702L]fix an error which may lead to ble link loss if interrupt is not processed in time in libbtblecontroller_702l_m1s1p.a and ibbtblecontroller_702l_m8s1.a .
+
+## 2023-04-19
+1. [BL702L]Add API to get ble tx power for bl702L.
+
+## 2023-04-13
+1. [BL702L]enable secure conneciton in bl702l_m1s1p lib.

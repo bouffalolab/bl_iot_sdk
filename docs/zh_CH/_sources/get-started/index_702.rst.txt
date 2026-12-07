@@ -1,0 +1,232 @@
+BL IOT SDK 开发指南
+========================
+
+概述
+-----------
+
+  BL702/704/706 系列芯片是博流智能科技有限公司开发的，基于 `RISC-V <https://en.wikipedia.org/wiki/RISC-V>`_ 处理器的通用微控制器，具有高达144M Hz的主频以及丰富的外设，同时支持 BLE 5.0、Zigbee 3.0 和以太网等功能，可被广泛应用于 IoT 和其他低功耗领域中。
+
+  `BL IOT SDK <https://github.com/bouffalolab/bl_iot_sdk>`_ 是博流团队专为 BL60X、BL70X 以及后续芯片提供的 IOT 软件开发包。
+
+  本文通过一个简单的示例展示如何在 Windows 环境下，搭建开发环境，编译示例代码，烧录固件以及查看输出，旨在指导用户搭建一套完整的 BL70X IOT 应用开发环境。
+
+准备工作
+-----------
+
+  在开始本示例前，必须具备的开发环境包括：
+
+  * 硬件
+
+    * **BL702/704/706 DVK开发板**
+    * **USB数据线**
+    * **电脑** (Windows系统)
+
+  * 软件
+
+    * **MSYS2**           (Windows 编译工具)
+    * **Freedom Studio**  (Windows 调试工具)
+    * **BLDevCube**       (固件烧写工具)
+
+    .. figure:: ./imgs/bl706_iot.png
+      :align: center
+      :width: 4.5in
+      :height: 5in
+
+硬件连接
+------------
+
+  BL702/704/706 DVK 开发板为芯片保留了丰富的通信接口，支持通过 USB、UART、JTAG 等多种连接方式烧录固件以及调试软件。
+
+USB 连接
+>>>>>>>>>>>>>>>>>
+
+  BL702/704/706 系列芯片均包含一个 USB 2.0 IP，在软件中使能 USB 虚拟 USB-CDC 串口以后，可方便的通过开发板上的 USB 接口实现软件烧录、串口通信等功能。
+
+    .. figure:: ./imgs/index-10.jpg
+      :align: center
+      :width: 4.5in
+      :height: 5in
+
+UART 连接
+>>>>>>>>>>>>>>>>>>
+
+  BL702/704/706 DVK 开发板引出 UART0 TX/RX 引脚，芯片默认都使能 UART0 功能，当 USB-CDC 串口未打开时，自动使用 UART0 通信，实现软件烧录、串口通信等功能。
+
+    .. figure:: ./imgs/index-12.jpg
+      :align: center
+      :width: 4.5in
+      :height: 5in
+
+JTAG 连接
+>>>>>>>>>>>>>>>>>>
+
+  BL702/704/706 DVK 开发板的底板引出 JTAG 接口，通过 Sipeed RV-Debugger Plus 调试器连接至 PC，可方便的实现芯片的在线调试功能。
+
+    .. figure:: ./imgs/index-11.jpg
+      :align: center
+      :width: 4.5in
+      :height: 5in
+
+    .. important:: Sipeed RV-Debugger Plus 调试器安装使用参考 `Sipeed RV-Debugger Plus 安装 <./Developer_Environment_BL702/Sipeed-RV-Debugger-Plus/sipeed-rv-debugger-plus.html>`__  
+
+软件安装
+-----------
+
+  在正式开始编译工程前，请先正确完成以下所有工具的安装，具体步骤以及环境变量设置如下: 
+
+    .. important::  请您留意文档中，关于环境变量、驱动等信息的设置，这将避免后续操作的异常错误
+
+1. 编译环境的建立
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+-  `获取MSYS2安装包和安装步骤 <https://www.msys2.org/>`__
+
+-  打开MSYS2并安装make，输入命令：\ ``pacman -S make``
+   后回车，并根据提示直到安装完成
+
+   .. figure:: ./Developer_Environment_BL702/Windows-BL702/imgs/image1.png
+      :alt:
+
+   .. figure:: ./Developer_Environment_BL702/Windows-BL702/imgs/image2.png
+      :alt:
+
+2. 设置环境变量
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+-  使用gcc进行编译，需要在MSYS2中将gcc添加至环境变量，方法如下：
+
+	1.（推荐）在MSYS2的启动文件 home/xxx/.bash_profile 中添加如下指令：
+	\ ``export PATH=/yyy/zzz/toolchain/riscv/MSYS/bin:$PATH``
+
+	2.（不推荐，每次MSYS2重启需要重复该操作）在MSYS2命令行中，直接输入如下指令：
+	\ ``PATH=/yyy/zzz/toolchain/riscv/MSYS/bin:$PATH``
+
+	注：这里需要根据用户gcc所在实际路径替换上述yyy、zzz，例如
+	\ ``PATH=/d/Work/Code/bl_iot_sdk/toolchain/riscv/MSYS/bin:$PATH``
+
+3. 安装Freedom Studio
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+    - **Freedom Studio** `Freedom Studio + OpenOCD安装与工程调试  <./Developer_Environment_BL702/freedom_studio/freedom_studio.html>`__ 
+
+编译工程
+-----------
+
+  本部分介绍如何编译 customer_app 目录下的 bl702_demo_event 工程。
+
+  1. 打开MSYS2平台，进入本地 **bl_iot_sdk/customer_app/bl702_demo_event** 文件夹
+
+    - 命令：\ ``cd /d/bl_iot_sdk/customer_app/bl702_demo_event/``
+
+    .. figure:: ./Developer_Environment_BL702/Windows-BL702/imgs/image16.png
+      :align: center
+      :width: 6in
+      :height: 3.5in
+
+  2. 执行脚本 **genblem1s1** 开始编译工程
+
+    - 命令： ``./genblem1s1``
+
+    .. figure:: ./Developer_Environment_BL702/Windows-BL702/imgs/image17.png
+      :align: center
+      :width: 6in
+      :height: 3.5in
+
+  3. 编译完成后，当前目录新增 ``build_out`` 文件夹以及以下文件：
+
+    * **bl702_demo_event.bin：** 二进制固件，用于烧录入芯片
+
+    * **bl702_demo_event.elf：** 可执行与链接文件，用于调试软件
+
+    * **bl702_demo_event.map：** 映射文件，用于函数以及内存占用等分析
+
+    `Bouffalo Lab Parse Tool For Windows <https://dev.bouffalolab.com/download>`_ 是博流团队提供的 map 文件解析软件，可用于内存文件分析
+
+    .. figure:: ./Developer_Environment_BL702/Windows-BL702/imgs/image18.png
+      :align: center
+      :width: 6in
+      :height: 3.8in
+
+烧录固件
+---------
+
+  本部分介绍如何使用 **BLDevCube**  集成开发工具将固件烧写入 BL702/704/706 DVK 开发板。
+
+1. 芯片进入烧写模式
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+    1.1 使用 ``USB 数据线`` 连接 BL702/704/706 DVK 开发板以后
+
+      -  先按下开发板上的 ``Boot`` 键，不要释放
+      -  再按下开发板上的 ``RST`` 键，并释放；此时芯片进入 ``UART/USB 烧写模式``
+      -  最后释放 ``Boot`` 键
+
+      芯片成功进入 ``UART/USB 烧写模式`` 后，您可通过电脑的 **Windows设备管理器** 确认开发板的 USB-CDC 已成功识别
+
+2. 使用 BLDevCube 下载固件
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+    2.1 打开 ``BLDevCube.exe``，在 ``Chip`` 的下拉框中选择 ``BL702/704/706``，点击 ``Finish`` 进入 ``Dev Cube`` 主界面
+
+      .. figure:: ./Developer_Environment_BL702/BLFlashEnv/picture/chipselection.png
+        :align: center
+        :width: 2.5in
+        :height: 4in
+
+    2.2 进入主界面后默认进入 ``IOT`` 下载界面
+
+      .. figure:: ./Developer_Environment_BL702/BLFlashEnv/picture/image20.png
+        :align: center
+        :width: 9in
+        :height: 4.8in
+
+    2.3  配置 BLDevCube
+
+      - 配置信息包括：
+
+        * **Interface**：用于选择烧录的通信接口，这里选择 Uart 进行下载
+        * **Port/SN**: 当选择 Uart 进行下载的时候，这里选择与芯片连接的 COM 端口号，可以点击下方 Refresh 按钮进行 COM 端口号的刷新
+        * **Uart Rate**：当选择 Uart 进行下载的时候，填写波特率，默认 2000000 bps
+        * **Chip Erase**: 选择下载前是否擦除整片 Flash，默认设置为不擦除
+        * **Xtal**: 选择下载时的晶振频率，如果电路板没有焊接晶振则选择内部 RC32M
+
+      - 固件信息包括：
+
+        * **partition table**：使用 Dev Cube 目录下对应芯片型号 partition 文件夹中的分区表，默认选择
+          ``...\chips\bl702\partition\partition_cfg_1M.toml``
+        * **firmware**：用户编译生成的 bin 文件路径
+          ``...\bl_iot_sdk\customer_app\bl702_demo_event\build_out\bl702_demo_event.bin``
+        * **dts**: 使用 Dev Cube 目录下对应芯片型号 device_tree 文件夹中的设备树，默认选择
+          ``...\chips\bl702\device_tree\bl_factory_params_IoTKitA_32M.dts``
+
+      .. figure:: ./Developer_Environment_BL702/BLFlashEnv/picture/image21.png
+        :align: center
+        :width: 9in
+        :height: 4.8in
+
+    2.4  在正确完成上述配置后，点击 ``Create & Download`` 按钮进行下载，下载成功后即可看到状态栏变成绿色
+
+      .. figure:: ./Developer_Environment_BL702/BLFlashEnv/picture/image22.png
+        :align: center
+        :width: 9in
+        :height: 4.8in
+
+3. 运行固件
+>>>>>>>>>>>>>>>>>>
+
+    -  打开 PC 上安装的串口工具，选择 2000000 波特率
+    -  按下开发板上的 ``RST`` 键
+    -  程序正确执行，PC 端串口工具将看到如下打印
+
+    .. figure:: ./Developer_Environment_BL702/BLFlashEnv/picture/image23.png
+      :align: center
+      :width: 6in
+      :height: 4in
+
+    .. note::  烧录中如出现无法烧录、烧录失败、烧录成功以后无打印等异常，可查看 `BL702常见问题汇总 <https://dev.bouffalolab.com/media/doc/faq/702/html/content/FAQ.html#bl702>`__ 
+
+调试软件
+---------
+
+  选择 ``Freedom Studio + OpenOCD`` 方式进行 debug。具体调试方法参考 `Freedom Studio <./Developer_Environment_BL702/freedom_studio/freedom_studio.html>`__ 。
+

@@ -1,0 +1,232 @@
+BL IOT SDK Development Guide
+============================
+
+Overview
+-----------
+
+  The BL702/704/706 series chip is a general purpose microcontroller which is developed by Bouffalo Lab Technology, and based on `RISC-V <https://en.wikipedia.org/wiki/RISC-V>`_ processor. It has a main frequency of up to 144MHz and rich peripherals. It also supports BLE 5.0, Zigbee 3.0, Ethernet and other functions, and can be widely used in IoT and other low-power fields.
+
+  The `BL IOT SDK <https://github.com/bouffalolab/bl_iot_sdk>`_ is an IOT software development kit specially provided by Bouffalo Lab team for BL60X, BL70X and subsequent chips.
+
+  This article uses a simple example to show how to build a development environment, compile example code, burn firmware and view output in a Windows environment, aiming to guide users to build a complete BL70X IOT application development environment.
+
+Preparation
+-----------
+
+  Before starting this example, the required development environment includes:
+
+  * Hardware
+
+    * **BL702/704/706 DVK board**
+    * **USB cable**
+    * **PC** (Windows OS)
+
+  * Software
+
+    * **MSYS2**           (Windows compilation tool)
+    * **Freedom Studio**  (Windows debug tool)
+    * **BLDevCube**       (Firmware programming tool)
+
+    .. figure:: ./imgs/bl706_iot.png
+      :align: center
+      :width: 4.5in
+      :height: 5in
+
+Hardware Connection
+-------------------
+
+  The BL702/704/706 DVK board reserves rich communication interfaces for the chip, and supports programming firmware and debugging software through USB, UART, JTAG and other connection methods.
+
+USB Connection
+>>>>>>>>>>>>>>>>>
+
+  The BL702/704/706 series of chips all contain a USB 2.0 IP. After enabling the USB virtual USB-CDC serial port in the software, functions such as software programming and serial communication can be easily realized through the USB interface on the DVK board.
+
+    .. figure:: ./imgs/index-10.jpg
+      :align: center
+      :width: 4.5in
+      :height: 5in
+
+UART Connection
+>>>>>>>>>>>>>>>>>>
+
+  The BL702/704/706 DVK board pulls out UART0 TX/RX pins, and the chip enables the UART0 function by default. When the USB-CDC serial port is not opened, UART0 communication is automatically used to realize software programming, serial communication and other functions.
+
+    .. figure:: ./imgs/index-12.jpg
+      :align: center
+      :width: 4.5in
+      :height: 5in
+
+JTAG Connection
+>>>>>>>>>>>>>>>>>>
+
+  The BL702/704/706 DVK board pulls out the JTAG interface from the bottom board, which is connected to the PC through the Sipeed RV-Debugger Plus debugger, which can conveniently realize the online debugging function of the chip.
+
+    .. figure:: ./imgs/index-11.jpg
+      :align: center
+      :width: 4.5in
+      :height: 5in
+
+    .. important:: For Sipeed RV-Debugger Plus Debugger Installation please refer to `Sipeed RV-Debugger Plus Installation <./Developer_Environment_BL702/Sipeed-RV-Debugger-Plus/sipeed-rv-debugger-plus.html>`__ .
+
+Software Installation
+---------------------
+
+  Before starting to compile the project, please complete the installation of all the following tools correctly. The specific steps and environment variable settings are as follows:
+
+    .. important::  Please pay attention to the settings of environment variables, drivers and other information in the document, which will avoid abnormal errors in subsequent operations.
+
+1. Set Compilation Environment
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+-  `Get the MSYS2 installation package and installation steps <https://www.msys2.org/>`__
+
+-  Open MSYS2 and install make, then enter the command: \ ``pacman -S make``, 
+   and follow the prompts until the installation is completed
+
+   .. figure:: ./Developer_Environment_BL702/Windows-BL702/imgs/image1.png
+      :alt:
+
+   .. figure:: ./Developer_Environment_BL702/Windows-BL702/imgs/image2.png
+      :alt:
+
+2. Set Environment Variables
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+-  To compile using gcc, you need to add gcc to the environment variable in MSYS2. The method is as follows:
+
+	1.(Recommended) Add the following instructions to the MSYS2 startup file home/xxx/.bash_profile:
+	\ ``export PATH=/yyy/zzz/toolchain/riscv/MSYS/bin:$PATH``
+
+	2.(Not recommended, need to repeat this operation every time MSYS2 restarts) In the MSYS2 command line, directly enter the following command:
+	\ ``PATH=/yyy/zzz/toolchain/riscv/MSYS/bin:$PATH``
+
+	Note: Here you need to replace the above yyy and zzz according to the actual path of the user's gcc, for example
+	\ ``PATH=/d/Work/Code/bl_iot_sdk/toolchain/riscv/MSYS/bin:$PATH``
+
+3. Install Freedom Studio
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+    - **Freedom Studio** `Freedom Studio + OpenOCD Install and Debug  <./Developer_Environment_BL702/freedom_studio/freedom_studio.html>`__ 
+
+Project Compilation
+-------------------
+
+  This section describes how to compile the bl702_demo_event project under the customer_app directory.
+
+  1. Open the MSYS2 platform and enter the local **bl_iot_sdk/customer_app/bl702_demo_event** folder
+
+    - Command: \ ``cd /d/bl_iot_sdk/customer_app/bl702_demo_event/``
+
+    .. figure:: ./Developer_Environment_BL702/Windows-BL702/imgs/image16.png
+      :align: center
+      :width: 6in
+      :height: 3.5in
+
+  2. Execute the script **genblem1s1** to start compiling the project
+
+    - Command: ``./genblem1s1``
+
+    .. figure:: ./Developer_Environment_BL702/Windows-BL702/imgs/image17.png
+      :align: center
+      :width: 6in
+      :height: 3.5in
+
+  3. After the compilation is complete, a ``build_out`` folder with the following files are added to the current directory:
+
+    * **bl702_demo_event.bin: ** Binary firmware for programming into the chip
+
+    * **bl702_demo_event.elf: ** Executable file for debugging software
+
+    * **bl702_demo_event.map: ** Map file for analysis of functions and memory usage
+
+    `Bouffalo Lab Parse Tool For Windows <https://dev.bouffalolab.com/download>`_ is a map file analysis software provided by Bouffalo Lab team, which can be used for memory analysis
+
+    .. figure:: ./Developer_Environment_BL702/Windows-BL702/imgs/image18.png
+      :align: center
+      :width: 6in
+      :height: 3.8in
+
+Firmware Programming
+--------------------
+
+  This section introduces how to use **BLDevCube** integrated development tool to program firmware into BL702/704/706 DVK board.
+
+1. Let the chip enter programming mode
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+    1.1 After connecting to BL702/704/706 DVK board with ``USB cable``
+
+      -  First press the ``Boot`` key on the board, do not release
+      -  Then press the ``RST`` key on the board and release it; at this time the chip enters ``UART/USB programming mode``
+      -  Finally release the ``Boot`` key
+
+      After the chip successfully enters the ``UART/USB programming mode``, you can confirm that the USB-CDC of the DVK board has been successfully recognized through the **Windows Device Manager** of the PC.
+
+2. Download firmware using BLDevCube
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+    2.1 Open ``BLDevCube.exe``, select ``BL702/704/706``in the drop-down box of ``Chip``, click ``Finish`` and enter the main interface of ``Dev Cube``
+
+      .. figure:: ./Developer_Environment_BL702/BLFlashEnv/picture/chipselection.png
+        :align: center
+        :width: 2.5in
+        :height: 4in
+
+    2.2 After entering the main interface, enter the ``IOT`` download interface by default
+
+      .. figure:: ./Developer_Environment_BL702/BLFlashEnv/picture/image20.png
+        :align: center
+        :width: 9in
+        :height: 4.8in
+
+    2.3  Configure BLDevCube
+
+      - Configuration information includes:
+
+        * **Interface**: It is used to select the communication interface for downloading, here select Uart.
+        * **Port/SN**: When Uart is selected for downloading, here select the COM port connected to the chip, you can click the Refresh button below to refresh the COM port.
+        * **Uart Rate**: When Uart is selected for downloading, fill in the baud rate, the default value is 2000000 bps.
+        * **Chip Erase**: Choose whether to erase the entire Flash before downloading, the default setting is False.
+        * **Xtal**: Select the crystal oscillator frequency when downloading, if the circuit board does not have a soldered crystal oscillator, select the internal RC32M.
+
+      - Firmware information includes:
+
+        * **partition table**: Use the partition table in the partition folder of the corresponding chip type under the Dev Cube folder, default select
+          ``...\chips\bl702\partition\partition_cfg_1M.toml``
+        * **firmware**: The path of bin file generated by user compilation
+          ``...\bl_iot_sdk\customer_app\bl702_demo_event\build_out\bl702_demo_event.bin``
+        * **dts**: Use the device tree in the device_tree folder of the corresponding chip type under the Dev Cube folder, default select
+          ``...\chips\bl702\device_tree\bl_factory_params_IoTKitA_32M.dts``
+
+      .. figure:: ./Developer_Environment_BL702/BLFlashEnv/picture/image21.png
+        :align: center
+        :width: 9in
+        :height: 4.8in
+
+    2.4  After completing the above configuraiton correctly, click ``Create & Download`` for downloading，after the successful download, you can see the status bar turns green
+
+      .. figure:: ./Developer_Environment_BL702/BLFlashEnv/picture/image22.png
+        :align: center
+        :width: 9in
+        :height: 4.8in
+
+3. Run firmware
+>>>>>>>>>>>>>>>>>>
+
+    -  Open the serial port tool installed on the PC, select 2000000 baud rate
+    -  Press the ``RST`` key on the DVK board
+    -  The program is executed correctly, and the PC-side serial port tool will see the following print
+
+    .. figure:: ./Developer_Environment_BL702/BLFlashEnv/picture/image23.png
+      :align: center
+      :width: 6in
+      :height: 4in
+
+    .. note:: During the burning, if there are abnormalities such as unable to burn, burning failed, and no printing after burning successfully, refer to `BL702 FAQ Summary <https://dev.bouffalolab.com/media/doc/faq/702/html/content/FAQ.html#bl702>`__ .
+
+Debug Software
+--------------
+
+  Select ``Freedom Studio + OpenOCD`` for debug. For detailed debug method please refer to `Freedom Studio <./Developer_Environment_BL702/freedom_studio/freedom_studio.html>`__ .
+

@@ -1,0 +1,121 @@
+.. _ble-index:
+
+Low_Power_Mode_BL702L
+==========================
+
+Overview
+--------
+
+This example mainly intoduces how to use ble low power mode.
+
+Low Power Mode
+----------------
+
+- Low Power Flow
+
+  System low power mode is called PDS (Power Down Sleep).
+  Freertos is used in SDK. In Freertos’ idle task, it checks whether BL702L device can enter into low power mode or not.
+    
+  1. If Freertos can sleep, then check whether BLE can sleep. If BLE cannot sleep, BL702L will not enter into low power mode. If BLE can sleep, obtain BLE’s sleep duration. 
+    
+  2. The final sleep duration of BL702L is the minimum value between Freertos’ idle duration and BLE’s idle duration. If the final sleep duration is smaller than  a threshold such as 5ms, then BL702L will not enter into low power mode.
+         
+    If BLE’s idle duration is greater than Freertos’ idle duration, ble is still in sleep mode when BL702L wake up. In this case, ble will wake up in below two cases.
+                
+        (1) BLE’s sleep duration is over.
+
+        (2) BLE is woken up by software if some ble actions such as advertising will be triggered by application.
+                
+    If BLE’s idle duration is smaller than (or is equal to) Freertos’ idle duration, BLE will wake up after BL702L wake up from system low power mode.
+
+    
+- Low Power API
+
+
+  1. ``void btble_pds_enable (uint8_t enable)``
+    
+    This API is used to enable or disable low power feature.
+      
+    In which,
+
+    enable=1, enable low power. BL702L will enter into low power mode in idle state.
+
+    enable=0, disable low power. BL702L will not enter into low power mode.
+
+  2. ``void btble_set_before_sleep_callback (btble_before_sleep_cb_t cb)``
+    
+    If application layer needs to do something before Ble enters into sleep, please call this API to register the callback function. Ble may not be able to sleep at that time while application layer has done something in this callback function, application can handle this case in the callback function registered by btble_set_sleep_aborted_callback. 
+      
+    For example, application layer uses key scan feature, key scan interrupt shall be disabled in the callback function registered by btble_set_before_sleep_callback. Ble may not go to sleep because sleep conditions are not met at that time, then application can enable key scan interrupt in the callback function set by btble_set_sleep_aborted_callback.
+
+  3. ``void btble_set_sleep_aborted_callback (btble_sleep_aborted_cb_t cb)``
+    
+    In Freertos idle task, when BL702L cannot enter into low power mode, the callback function registered by btble_set_sleep_aborted_callback will be called.
+    
+  4. ``void btble_set_after_sleep_callback (btble_after_sleep_cb_t cb)``
+    
+    After BL702L wake up, the callback function registered by this API will be called. If application layer needs to do something after BL702L wakes up, please use this api to register the callback function. 
+    
+    For example, if application layer use key scan feature, it shall recover key scan configuration in this callback function because key scan configuration is dropped in low power mode.
+    
+    
+- How to measure current and average power consumption
+
+
+    .. figure:: imgs/image1.png
+       :alt: 
+
+  Refer to the above schematic diagram,
+  
+  1.When using a multimeter to measure current, connect the positive pole of the multimeter to ``VDD33`` on ``J2`` , and connect the negative pole of the multimeter to ``VDD33_MOD`` on ``J2`` .  
+
+  2.When using the power monitor to measure average power consumption, the development board is generally powered through the power monitor. The positive pole of the power monitor is connected to ``VDD33_MOD`` on ``J2`` , and the negative pole of the power monitor is connected to ``GND`` on ``J2`` .
+
+
+Memory Introduction
+-------------------
+
+  The BL702L contains three parts of ram, i.e. tcm, ocram and hbnram.
+
+  The total size of tcm is 16K bytes. The top 0K/4K/8K/12K/16K can be configured to be used as cache, while the left as ram. Its content can be retentive neither in PDS (Power Down Sleep) mode, nor in HBN (Hibernate) mode.
+
+  The total size of ocram is 80K bytes. The bottom 0K/8K/16K can be configured to be used as EM (Exchange Memory), while the left as ram. Its content can be retentive in PDS mode, but not in HBN mode.
+
+  The total size of hbnram is 4K bytes. Its content can be retentive either in PDS mode, or in HBN mode.
+
+  Take ble_only/flash_rom_lp.ld as an example:
+
+  tcm: 8K cache + 8K ram (non-retention data)
+
+  ocram: 72K ram (static ram + heap + system stack) + 8K EM
+
+  hbnram: 4K ram (common data and rf driver)
+
+
+Clock Source
+-------------------
+
+  In the BL70xL, the clock source for the BLE module differs based on the power state:
+
+  **Awake State:**
+     When BL702L/704L is in the awake state, the clock for the BLE module is sourced from XTAL32M.
+
+  **PDS State:**
+     When BL702L/704L enters the PDS state, the clock for the BLE module is supplied by either RC32K or XTAL32K.
+     
+     - **RC32K**: Offers an accuracy of approximately +-1%.
+     - **XTAL32K**: Provides timing accuracy meeting the stringent requirement of less than 500ppm (0.05%).
+
+  It is essential to note that the 32K clock is only necessary when BLE operates in the PDS mode. If BL70xL does not transition to PDS during the connection phase, the 32K clock becomes unnecessary.
+
+  Summary for BLE PDS and 32K Clock Usage:
+
+  - **BLE Advertising (ADV):**
+    Both RC32K and XTAL32K meet the required standards.
+
+  - **BLE Scanning:**
+    Both RC32K and XTAL32K fulfill the operational criteria.
+
+  - **BLE Connection:**
+    - For the central role, XTAL32K is indispensable.
+    - For the peripheral role, XTAL32K is recommended, although RC32K is also permissible with a 10%-20% increase in power consumption.

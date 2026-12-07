@@ -1,0 +1,583 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>BL IOT SDK 开发指南 &mdash; BL IoT SDK release_bl_iot_sdk_1.6.40-2261-g15828f1f9 文档</title>
+  
+
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="../_static/style.css" type="text/css" />
+  
+    <link rel="stylesheet" href="../_static/css/custom.css" type="text/css" />
+  
+
+  
+        <link rel="author" title="关于这些文档"
+              href="../about.html"/>
+        <link rel="index" title="索引"
+              href="../genindex.html"/>
+        <link rel="search" title="搜索" href="../search.html"/>
+    <link rel="top" title="BL IoT SDK release_bl_iot_sdk_1.6.40-2261-g15828f1f9 文档" href="../index.html"/>
+        <link rel="next" title="API 参考" href="../api-reference/index.html"/>
+        <link rel="prev" title="BL IOT SDK 开发指南" href="index_702.html"/> 
+
+  
+  <script src="../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> BL IoT SDK
+          
+
+          
+            
+            <img src="../_static/Bouffalolab-logo.png" class="logo" />
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                release_bl_iot_sdk_1.6.40-2261-g15828f1f9
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+                <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index_702.html">702快速入门</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">702L快速入门</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">准备工作</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">硬件连接</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">软件安装</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">1. 编译环境的建立</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">2. 设置环境变量</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">编译工程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">烧录固件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id10">1. 芯片进入烧写模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bldevcube">2. 使用 BLDevCube 下载固件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">3. 运行固件</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id12">调试软件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#cklink">1. CKLink连接</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#t-headdebugserver">2. T-HeadDebugServer 安装和配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gdb">3. GDB 调试</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id14">其它说明</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/index.html">Example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Components/index.html">Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../QA/index.html">QA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hw-reference/index.html">H/W 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resources.html">相关资源</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">BL IoT SDK</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html">Docs</a> &raquo;</li>
+        
+      <li>BL IOT SDK 开发指南</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="../_sources/get-started/index_702L.rst.txt" rel="nofollow"> 查看页面源码</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="bl-iot-sdk">
+<span id="bl-iot-sdk-guide"></span><h1>BL IOT SDK 开发指南<a class="headerlink" href="#bl-iot-sdk" title="永久链接至标题"></a></h1>
+<div class="section" id="id1">
+<h2>概述<a class="headerlink" href="#id1" title="永久链接至标题"></a></h2>
+<blockquote>
+<div><p>BL702L/704L 系列芯片是博流智能科技有限公司开发的，基于 <a class="reference external" href="https://en.wikipedia.org/wiki/RISC-V">RISC-V 32-bit</a> 处理器的通用微控制器，具有高达128M Hz的主频，极低的功耗，丰富的外设，同时支持 BLE 5.0、Zigbee 3.0 等功能，可被广泛应用于 IoT 和其他低功耗领域中。</p>
+<p><a class="reference external" href="https://github.com/bouffalolab/bl_iot_sdk">BL IOT SDK</a> 是博流团队专为 BL60X、BL70X 以及后续芯片提供的 IOT 软件开发包，包含了丰富的组件和示例，支持 Windows， Linux， macOS 操作系统, 可以帮助用户快速开发基于 BL 系列芯片的 IOT 应用。</p>
+<p>本文以 Windows 操作系统为例，通过一个简单的示例展示如何搭建开发环境，编译代码，烧录固件以及查看输出，旨在帮助用户快速熟悉 BL70xL IOT 应用开发流程。更多平台和软件使用请参考  <a class="reference internal" href="Developer_Environment_BL702/BL70X_DVK/BL702L_DVK_V12.html#bl702l-dvk-v12"><span class="std std-ref">BL70xL 开发说明</span></a>。</p>
+</div></blockquote>
+</div>
+<div class="section" id="id3">
+<h2>准备工作<a class="headerlink" href="#id3" title="永久链接至标题"></a></h2>
+<blockquote>
+<div><p>在开始本示例前，必须具备的开发环境包括：</p>
+<ul class="simple">
+<li><p>硬件</p>
+<ul>
+<li><p><strong>BL70xL_IOT_DVK V1.2 开发板</strong></p></li>
+<li><p><strong>USB数据线</strong></p></li>
+<li><p><strong>电脑</strong>            (Windows系统)</p></li>
+</ul>
+</li>
+<li><p>软件</p>
+<ul>
+<li><p><strong>MSYS2</strong>           (编译, 调试工具)</p></li>
+<li><p><strong>BLDevCube</strong>       (固件烧写工具)</p></li>
+</ul>
+</li>
+</ul>
+</div></blockquote>
+</div>
+<div class="section" id="id4">
+<h2>硬件连接<a class="headerlink" href="#id4" title="永久链接至标题"></a></h2>
+<blockquote>
+<div><p>BL70xL_IOT_DVK V1.2 开发板集成了一颗 BL616 芯片，用于实现 USB-CDC(UART) 和 JTAG 的转换，用户无需外接其它转接板，调试器等硬件, 通过开发板上的 USB 接口就可实现对 BL70xL 芯片的软件烧录、串口通信、在线调试等全部功能。</p>
+<blockquote>
+<div><div class="figure align-center" id="id15">
+<a class="reference internal image-reference" href="../_images/bl702l_iot.png"><img alt="../_images/bl702l_iot.png" src="../_images/bl702l_iot.png" style="width: 3in; height: 3in;" /></a>
+<p class="caption"><span class="caption-text"><em>BL70xL_IOT_DVK V1.2</em></span><a class="headerlink" href="#id15" title="永久链接至图片"></a></p>
+</div>
+<div class="figure align-center" id="id16">
+<a class="reference internal image-reference" href="../_images/bl702l_iot_usb.png"><img alt="../_images/bl702l_iot_usb.png" src="../_images/bl702l_iot_usb.png" style="width: 3in; height: 3in;" /></a>
+<p class="caption"><span class="caption-text"><em>USB接口示意图</em></span><a class="headerlink" href="#id16" title="永久链接至图片"></a></p>
+</div>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">注解</p>
+<p><a class="reference internal" href="Developer_Environment_BL702/BL70X_DVK/BL702L_DVK_V10.html#bl702l-dvk-v10"><span class="std std-ref">BL70xL_DVK_V1.0 开发板请参考</span></a></p>
+</div>
+</div></blockquote>
+</div>
+<div class="section" id="id5">
+<h2>软件安装<a class="headerlink" href="#id5" title="永久链接至标题"></a></h2>
+<blockquote>
+<div><p>在正式开始编译工程前，请先正确完成以下所有工具的安装，具体步骤以及环境变量设置如下:</p>
+<blockquote>
+<div><div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>请您留意文档中，关于环境变量、驱动等信息的设置，这将避免后续操作的异常错误</p>
+</div>
+</div></blockquote>
+</div></blockquote>
+<div class="section" id="id6">
+<h3>1. 编译环境的建立<a class="headerlink" href="#id6" title="永久链接至标题"></a></h3>
+<ul>
+<li><p><a class="reference external" href="https://www.msys2.org/">获取MSYS2安装包和安装步骤</a></p></li>
+<li><p>打开MSYS2并安装make，输入命令：<code class="docutils literal notranslate"><span class="pre">pacman</span> <span class="pre">-S</span> <span class="pre">make</span></code>
+后回车，并根据提示直到安装完成</p>
+<div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/image150.png"><img alt="" src="../_images/image150.png" style="width: 6in; height: 3.5in;" /></a>
+</div>
+<div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/image240.png"><img alt="" src="../_images/image240.png" style="width: 6in; height: 3.5in;" /></a>
+</div>
+</li>
+</ul>
+</div>
+<div class="section" id="id7">
+<h3>2. 设置环境变量<a class="headerlink" href="#id7" title="永久链接至标题"></a></h3>
+<ul>
+<li><p>使用gcc进行编译，需要在MSYS2中将gcc添加至环境变量，方法如下：</p>
+<blockquote>
+<div><p>1.（推荐）在MSYS2的启动文件 home/xxx/.bash_profile 中添加如下指令：
+<code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">PATH=/yyy/zzz/toolchain/riscv/MSYS/bin:$PATH</span></code></p>
+<p>2.（不推荐，每次MSYS2重启需要重复该操作）在MSYS2命令行中，直接输入如下指令：
+<code class="docutils literal notranslate"><span class="pre">PATH=/yyy/zzz/toolchain/riscv/MSYS/bin:$PATH</span></code></p>
+<p>注：这里需要根据用户gcc所在实际路径替换上述yyy、zzz，例如
+<code class="docutils literal notranslate"><span class="pre">PATH=/d/Work/Code/bl_iot_sdk/toolchain/riscv/MSYS/bin:$PATH</span></code></p>
+</div></blockquote>
+</li>
+</ul>
+</div>
+</div>
+<div class="section" id="id8">
+<h2>编译工程<a class="headerlink" href="#id8" title="永久链接至标题"></a></h2>
+<blockquote>
+<div><p>本部分介绍如何编译 customer_app 目录下的 bl702l_demo_event 工程。</p>
+<ol class="arabic simple">
+<li><p>打开MSYS2平台，进入本地 <strong>bl_iot_sdk/customer_app/bl702l_demo_ble_peripheral</strong> 文件夹</p></li>
+</ol>
+<blockquote>
+<div><ul class="simple">
+<li><p>命令：<code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">/c/bl_iot_sdk/customer_app/bl702l_demo_ble_peripheral/</span></code></p></li>
+</ul>
+<div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/image193.png"><img alt="../_images/image193.png" src="../_images/image193.png" style="width: 6in; height: 3.5in;" /></a>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><p>执行脚本 <strong>genblem1s1p</strong> 开始编译工程</p></li>
+</ol>
+<blockquote>
+<div><ul class="simple">
+<li><p>命令： <code class="docutils literal notranslate"><span class="pre">./genblem1s1p</span></code></p></li>
+</ul>
+<div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/image204.png"><img alt="../_images/image204.png" src="../_images/image204.png" style="width: 6in; height: 3.5in;" /></a>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li><p>编译完成后，当前目录新增 <code class="docutils literal notranslate"><span class="pre">build_out</span></code> 文件夹以及以下文件：</p></li>
+</ol>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>bl702l_demo_ble_peripheral.bin：</strong> 二进制固件，用于烧录入芯片</p></li>
+<li><p><strong>bl702l_demo_ble_peripheral.elf：</strong> 可执行与链接文件，用于调试软件</p></li>
+<li><p><strong>bl702l_demo_ble_peripheral.map：</strong> 映射文件，用于函数以及内存占用等分析</p></li>
+</ul>
+<p><a class="reference external" href="https://dev.bouffalolab.com/download">Bouffalo Lab Parse Tool For Windows</a> 是博流团队提供的 map 文件解析软件，可用于内存文件分析</p>
+<div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/image2113.png"><img alt="../_images/image2113.png" src="../_images/image2113.png" style="width: 6in; height: 3.5in;" /></a>
+</div>
+</div></blockquote>
+</div></blockquote>
+</div>
+<div class="section" id="id9">
+<h2>烧录固件<a class="headerlink" href="#id9" title="永久链接至标题"></a></h2>
+<blockquote>
+<div><p>本部分介绍如何使用 <strong>BLDevCube</strong> 集成开发工具将固件烧写入 BL702L/704L DVK 开发板。</p>
+</div></blockquote>
+<div class="section" id="id10">
+<h3>1. 芯片进入烧写模式<a class="headerlink" href="#id10" title="永久链接至标题"></a></h3>
+<blockquote>
+<div><p>1.1 使用 <code class="docutils literal notranslate"><span class="pre">USB</span> <span class="pre">数据线</span></code> 连接 BL702L/704L DVK 开发板以后</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>先按下开发板上的 <code class="docutils literal notranslate"><span class="pre">Boot</span></code> 键，不要释放</p></li>
+<li><p>再按下开发板上的 <code class="docutils literal notranslate"><span class="pre">RST</span></code> 键，并释放；此时芯片进入 <code class="docutils literal notranslate"><span class="pre">UART</span> <span class="pre">烧写模式</span></code></p></li>
+<li><p>最后释放 <code class="docutils literal notranslate"><span class="pre">Boot</span></code> 键</p></li>
+</ul>
+</div></blockquote>
+</div></blockquote>
+</div>
+<div class="section" id="bldevcube">
+<h3>2. 使用 BLDevCube 下载固件<a class="headerlink" href="#bldevcube" title="永久链接至标题"></a></h3>
+<blockquote>
+<div><p>2.1 打开 <code class="docutils literal notranslate"><span class="pre">BLDevCube.exe</span></code>，在 <code class="docutils literal notranslate"><span class="pre">Chip</span></code> 的下拉框中选择 <code class="docutils literal notranslate"><span class="pre">BL702L/704L</span></code>，点击 <code class="docutils literal notranslate"><span class="pre">Finish</span></code> 进入 <code class="docutils literal notranslate"><span class="pre">Dev</span> <span class="pre">Cube</span></code> 主界面</p>
+<blockquote>
+<div><div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/chipselection_bl702l.png"><img alt="../_images/chipselection_bl702l.png" src="../_images/chipselection_bl702l.png" style="width: 2.5in; height: 4in;" /></a>
+</div>
+</div></blockquote>
+<p>2.2 进入主界面后默认进入 <code class="docutils literal notranslate"><span class="pre">IOT</span></code> 下载界面</p>
+<blockquote>
+<div><div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/image243.png"><img alt="../_images/image243.png" src="../_images/image243.png" style="width: 9in; height: 4.8in;" /></a>
+</div>
+</div></blockquote>
+<p>2.3  配置 BLDevCube</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>配置信息包括：</p>
+<ul>
+<li><p><strong>Interface</strong>：用于选择烧录的通信接口，这里选择 Uart 进行下载</p></li>
+<li><p><strong>Port/SN</strong>: 当选择 Uart 进行下载的时候，这里选择与芯片连接的 COM 端口号，可以点击下方 Refresh 按钮进行 COM 端口号的刷新</p></li>
+<li><p><strong>Uart Rate</strong>：当选择 Uart 进行下载的时候，填写波特率，默认 2000000 bps</p></li>
+<li><p><strong>Chip Erase</strong>: 选择下载前是否擦除整片 Flash，默认设置为不擦除</p></li>
+<li><p><strong>Xtal</strong>: 选择下载时的晶振频率，如果电路板没有焊接晶振则选择内部 RC32M</p></li>
+</ul>
+</li>
+<li><p>固件信息包括：</p>
+<ul>
+<li><p><strong>partition table</strong>：使用 Dev Cube 目录下对应芯片型号 partition 文件夹中的分区表，默认选择
+<code class="docutils literal notranslate"><span class="pre">...\chips\bl702l\partition\partition_cfg_1M.toml</span></code></p></li>
+<li><p><strong>firmware</strong>：用户编译生成的 bin 文件路径
+<code class="docutils literal notranslate"><span class="pre">...\bl_iot_sdk\customer_app\bl702l_demo_ble_peripheral\build_out\bl702l_demo_ble_peripheral.bin</span></code></p></li>
+<li><p><strong>dts</strong>: 使用 Dev Cube 目录下对应芯片型号 device_tree 文件夹中的设备树，默认选择
+<code class="docutils literal notranslate"><span class="pre">...\chips\bl702l\device_tree\bl_factory_params_IoTKitA_32M.dts</span></code></p></li>
+</ul>
+</li>
+</ul>
+<div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/image253.png"><img alt="../_images/image253.png" src="../_images/image253.png" style="width: 9in; height: 4.8in;" /></a>
+</div>
+</div></blockquote>
+<p>2.4  在正确完成上述配置后，点击 <code class="docutils literal notranslate"><span class="pre">Create</span> <span class="pre">&amp;</span> <span class="pre">Download</span></code> 按钮进行下载，下载成功后即可看到状态栏变成绿色</p>
+<blockquote>
+<div><div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/image263.png"><img alt="../_images/image263.png" src="../_images/image263.png" style="width: 9in; height: 4.8in;" /></a>
+</div>
+</div></blockquote>
+</div></blockquote>
+</div>
+<div class="section" id="id11">
+<h3>3. 运行固件<a class="headerlink" href="#id11" title="永久链接至标题"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p>打开 PC 上安装的串口工具，选择 2000000 波特率</p></li>
+<li><p>按下开发板上的 <code class="docutils literal notranslate"><span class="pre">RST</span></code> 键</p></li>
+<li><p>程序正确执行，PC 端串口工具将看到如下打印</p></li>
+</ul>
+<div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/image272.png"><img alt="../_images/image272.png" src="../_images/image272.png" style="width: 6in; height: 4in;" /></a>
+</div>
+<div class="admonition note">
+<p class="admonition-title">注解</p>
+<p>烧录中如出现无法烧录、烧录失败、烧录成功以后无打印等异常，可查看 <a class="reference external" href="https://dev.bouffalolab.com/media/doc/faq/702/html/content/FAQ.html#bl702">BL702常见问题汇总</a></p>
+</div>
+</div></blockquote>
+</div>
+</div>
+<div class="section" id="id12">
+<h2>调试软件<a class="headerlink" href="#id12" title="永久链接至标题"></a></h2>
+<blockquote>
+<div><p>本部分介绍使用板载的 CKLink 调试器 和T-HeadDebugServer, GDB 调试环境进行软件调试。</p>
+</div></blockquote>
+<div class="section" id="cklink">
+<h3>1. CKLink连接<a class="headerlink" href="#cklink" title="永久链接至标题"></a></h3>
+<blockquote>
+<div><p><em>CKLink</em> 是 T-HEAD 开发的 RISC-V JTAG 调试器，BL70xL_IOT_DVK V1.2 开发板上集成一颗 BL616 芯片实现了 <em>CKLink</em> 功能。</p>
+<p>BL70xL_IOT_DVK V1.2 开发板出厂状态， <em>CKLink</em> 已经连接到BL70xL JTAG接口， 当通过板上 USB 接口与电脑连接时， <code class="docutils literal notranslate"><span class="pre">设备管理器</span> <span class="pre">-&gt;</span> <span class="pre">通用串行总线设备</span></code> 中出现一个名为 <code class="docutils literal notranslate"><span class="pre">CKLink-Lite</span></code> 的设备，表明CKLink连接成功。</p>
+<blockquote>
+<div><div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/CKLink-Lite.jpg"><img alt="../_images/CKLink-Lite.jpg" src="../_images/CKLink-Lite.jpg" style="width: 4in; height: 4in;" /></a>
+</div>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">注解</p>
+<p>不同系列 BL70xL 开发板集成的调试器和JTAG连接状态可能不同，使用前请务必确认JTAG接口是否正确连接。BL70xL_IOT_DVK V1.0 开发板，请参考 <a class="reference internal" href="Developer_Environment_BL702/BL70X_DVK/BL702L_DVK_V10.html#bl702l-dvk-v10"><span class="std std-ref">BL70xL_DVK_V1.0</span></a></p>
+</div>
+</div></blockquote>
+</div>
+<div class="section" id="t-headdebugserver">
+<h3>2. T-HeadDebugServer 安装和配置<a class="headerlink" href="#t-headdebugserver" title="永久链接至标题"></a></h3>
+<blockquote>
+<div><p>T-HeadDebugServer 是 T-HEAD 推出的调试工具，用来配合GDB完成RISC-V CPU的在线调试。</p>
+<p>2.1 从 T-HEAD 官网下载最新版本 <a class="reference external" href="https://occ.t-head.cn/community/download?id=4103855596351066112">T-HeadDebugServer</a></p>
+<p>2.2 将下载的 T-HeadDebugServer 安装包解压，并双击 Setup，一路 next 即可，安装完成以后，桌面会有一个 T-HeadDebugServer 图标</p>
+<p>2.3 点击 <code class="docutils literal notranslate"><span class="pre">三角</span></code> 按钮，如果变成 <code class="docutils literal notranslate"><span class="pre">圆圈</span></code>，则表示 JTAG 连接成功。如果失败，则需要检查 JTAG 线序是否正确。</p>
+<blockquote>
+<div><div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/image244.png"><img alt="../_images/image244.png" src="../_images/image244.png" style="width: 6in; height: 4in;" /></a>
+</div>
+</div></blockquote>
+</div></blockquote>
+</div>
+<div class="section" id="gdb">
+<h3>3. GDB 调试<a class="headerlink" href="#gdb" title="永久链接至标题"></a></h3>
+<blockquote>
+<div><div class="admonition important">
+<p class="admonition-title">重要</p>
+<p><strong>bl702l_demo_ble_peripheral</strong> 为低功耗产品示例，进入低功耗模式下，JTAG连接自动断开。为演示调试过程，本例将示例代码 <strong>pds_app.c</strong> 中的 <code class="docutils literal notranslate"><span class="pre">btble_pds_enable(1);</span></code> 修改为 <code class="docutils literal notranslate"><span class="pre">btble_pds_enable(0)；</span></code>, 避免设备进入低功耗模式而断开JTAG连接。</p>
+</div>
+<p>3.1 打开 MSYS2 终端，输入命令 <code class="docutils literal notranslate"><span class="pre">riscv64-unknown-elf-gdb</span></code> 打开 GDB 调试环境</p>
+<blockquote>
+<div><div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/gdb_debug_1.png"><img alt="../_images/gdb_debug_1.png" src="../_images/gdb_debug_1.png" style="width: 6in; height: 4in;" /></a>
+</div>
+</div></blockquote>
+<p>3.2 输入命令 <code class="docutils literal notranslate"><span class="pre">file</span> <span class="pre">build_out/bl702l_demo_ble_peripheral.elf</span></code> 加载 elf 文件</p>
+<blockquote>
+<div><div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/gdb_debug_2.png"><img alt="../_images/gdb_debug_2.png" src="../_images/gdb_debug_2.png" style="width: 6in; height: 4in;" /></a>
+</div>
+</div></blockquote>
+<p>3.3 输入命令 <code class="docutils literal notranslate"><span class="pre">target</span> <span class="pre">remote</span> <span class="pre">:1025</span></code> 连接 T-HeadDebugServer，其中 <code class="docutils literal notranslate"><span class="pre">1025</span></code> 是 T-HeadDebugServer 默认端口</p>
+<blockquote>
+<div><div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/gdb_debug_3.png"><img alt="../_images/gdb_debug_3.png" src="../_images/gdb_debug_3.png" style="width: 6in; height: 4in;" /></a>
+</div>
+<div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/gdb_debug_4.png"><img alt="../_images/gdb_debug_4.png" src="../_images/gdb_debug_4.png" style="width: 6in; height: 4in;" /></a>
+</div>
+</div></blockquote>
+<p>3.4 输入命令 <code class="docutils literal notranslate"><span class="pre">hb</span> <span class="pre">bleapp_connected</span></code> 设置断点，然后输入命令 <code class="docutils literal notranslate"><span class="pre">c</span></code> 开始调试</p>
+<blockquote>
+<div><div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/gdb_debug_5.png"><img alt="../_images/gdb_debug_5.png" src="../_images/gdb_debug_5.png" style="width: 6in; height: 4in;" /></a>
+</div>
+</div></blockquote>
+<p>3.5 Master 扫描并连接该设备，GDB调试环境会自动断点到“bleapp_connected”函数；</p>
+<blockquote>
+<div><ul>
+<li><p>输入命令 <code class="docutils literal notranslate"><span class="pre">bt</span></code> 查看函数调用栈；</p></li>
+<li><p>输入命令 <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">&lt;变量名&gt;</span></code> 监视变量值；</p></li>
+<li><p>输入命令 <code class="docutils literal notranslate"><span class="pre">c</span></code> 继续运行；</p></li>
+<li><p>输入命令 <code class="docutils literal notranslate"><span class="pre">n</span></code> 单步调试；</p>
+<div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/gdb_debug_6.png"><img alt="../_images/gdb_debug_6.png" src="../_images/gdb_debug_6.png" style="width: 6in; height: 4in;" /></a>
+</div>
+</li>
+</ul>
+</div></blockquote>
+<p>3.6 输入命令 <code class="docutils literal notranslate"><span class="pre">quit</span></code> 退出 GDB 调试环境</p>
+<blockquote>
+<div><div class="figure align-center">
+<a class="reference internal image-reference" href="../_images/gdb_debug_7.png"><img alt="../_images/gdb_debug_7.png" src="../_images/gdb_debug_7.png" style="width: 6in; height: 4in;" /></a>
+</div>
+</div></blockquote>
+</div></blockquote>
+</div>
+</div>
+<div class="section" id="id14">
+<h2>其它说明<a class="headerlink" href="#id14" title="永久链接至标题"></a></h2>
+<blockquote>
+<div><p>更多平台和软件使用请参考  <a class="reference internal" href="Developer_Environment_BL702/BL70X_DVK/BL702L_DVK_V12.html#bl702l-dvk-v12"><span class="std std-ref">BL70xL 开发说明</span></a>。</p>
+</div></blockquote>
+</div>
+</div>
+
+
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="../api-reference/index.html" class="btn btn-neutral float-right" title="API 参考" accesskey="n">下一页 <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="index_702.html" class="btn btn-neutral" title="BL IOT SDK 开发指南" accesskey="p"><span class="fa fa-arrow-circle-left"></span> 上一页</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2020, Bouffalo Lab.
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> and ❤️  using a custom <a href="https://github.com/LinxiFan/Stanford-theme">theme</a> based on <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'../',
+            VERSION:'release_bl_iot_sdk_1.6.40-2261-g15828f1f9',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="../_static/jquery.js"></script>
+      <script type="text/javascript" src="../_static/underscore.js"></script>
+      <script type="text/javascript" src="../_static/doctools.js"></script>
+      <script type="text/javascript" src="../_static/language_data.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>
